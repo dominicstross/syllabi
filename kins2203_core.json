@@ -2,10 +2,22 @@
   "courseId": "KINS 4503",
   "courseTitle": "Design/Content of Personal Fitness and Weight Training",
   "tabOrder": [
-    { "id": "info", "label": "1. Course Info" },
-    { "id": "policies", "label": "2. SEU Policies" },
-    { "id": "schedule", "label": "3. Course Schedule" },
-    { "id": "assessments", "label": "4. Assessments" }
+    {
+      "id": "info",
+      "label": "1. Course Info"
+    },
+    {
+      "id": "policies",
+      "label": "2. SEU Policies"
+    },
+    {
+      "id": "schedule",
+      "label": "3. Course Schedule"
+    },
+    {
+      "id": "assessments",
+      "label": "4. Assessments"
+    }
   ],
   "blocks": [
     {
@@ -149,6 +161,20 @@
       "topic": "Goals and Planning: Biomechanics & Bioenergetics",
       "aim": [
         "Identify the major components of skeletal musculature and differentiate the various types of levers of the musculoskeletal system",
+        "Identify primary anatomical movements during sport activities and exercises, and calculate linear and rotational work and power",
+        "Describe the factors contributing to human strength and power",
+        "Evaluate resistive force and power patterns of exercise devices",
+        "Identify factors of importance for joint biomechanics with exercise"
+      ],
+      "learn": [
+        "Read: Chapter 3 Bioenergetics of Exercise and Training"
+      ]
+    },
+    {
+      "week": 4,
+      "topic": "New Module: Biomechanics & Bioenergetics",
+      "aim": [
+        "Identify the majoasdfadsfasdfasdfr components of skeletal musculature and differentiate the various types of levers of the musculoskeletal system",
         "Identify primary anatomical movements during sport activities and exercises, and calculate linear and rotational work and power",
         "Describe the factors contributing to human strength and power",
         "Evaluate resistive force and power patterns of exercise devices",
