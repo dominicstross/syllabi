@@ -1,0 +1,50 @@
+[
+  {
+    "id": "kins2203",
+    "label": "KINS 2203 — Introduction to Kinesiology",
+    "summary": "Foundations of human movement, subdisciplines of kinesiology, and career pathways in allied health and sport.",
+    "olmUrl": "https://dominicstross.github.io/kins2203/"
+  },
+  {
+    "id": "kins4013",
+    "label": "KINS 4013 — Kinesiology Practicum I",
+    "summary": "Supervised clinical and field observation experience alongside professional preparation.",
+    "olmUrl": "https://dominicstross.github.io/kins4013/"
+  },
+  {
+    "id": "kins4023",
+    "label": "KINS 4023 — Kinesiology Practicum II",
+    "summary": "Advanced applied field experience in strength and conditioning, rehabilitation, or fitness management.",
+    "olmUrl": "https://dominicstross.github.io/kins4023/"
+  },
+  {
+    "id": "kins4403",
+    "label": "KINS 4403 — Physiology of Exercise",
+    "summary": "Acute and chronic physiological responses of neuromuscular, metabolic, cardiovascular, and respiratory systems to exercise.",
+    "olmUrl": "https://dominicstross.github.io/kins4403/"
+  },
+  {
+    "id": "kins4503",
+    "label": "KINS 4503 — Design/Content of Personal Fitness & Weight Training",
+    "summary": "Evidence-based resistance, plyometric, speed/agility, and aerobic program design aligned with NSCA CSCS standards.",
+    "olmUrl": "https://dominicstross.github.io/kins4503-dfwt/index.html"
+  },
+  {
+    "id": "kins5233",
+    "label": "KINS 5233 — Sport Science and Coaching",
+    "summary": "Graduate-level application of sport science, athlete monitoring, and coaching pedagogy.",
+    "olmUrl": "https://dominicstross.github.io/kins5233/"
+  },
+  {
+    "id": "kins5703",
+    "label": "KINS 5703 — Graduate Seminar / Research in Kinesiology",
+    "summary": "Research methodology, critical literature synthesis, and scholarly writing in kinesiology.",
+    "olmUrl": "https://dominicstross.github.io/kins5703/"
+  },
+  {
+    "id": "srmt3603",
+    "label": "SRMT 3603 — Sport & Spirituality",
+    "summary": "Ethical decision-making, governance, and leadership principles across sport and athletic organizations.",
+    "olmUrl": "https://dominicstross.github.io/srmt3603/"
+  }
+]

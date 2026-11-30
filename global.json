@@ -1,0 +1,76 @@
+{
+  "meta": {
+    "version": "2026-2027",
+    "institution": "Southeastern University"
+  },
+  "blocks": [
+    {
+      "id": "course_workload",
+      "tab": "info",
+      "order": 30,
+      "source": "global",
+      "title": "Course Workload & Expectations",
+      "type": "bullets",
+      "items": [
+        "Spend a minimum of two hours outside of class studying for each hour of classroom time.",
+        "Exhibit classroom behavior that is respectful to faculty and fellow students.",
+        "Arrive at class on time, actively participate in class, and not leave class early.",
+        "Keep up with assigned readings and complete assignments on time. Contribute fully to team assignments.",
+        "Respect the university's staff and be responsible stewards of its facilities. Cultivate a servant leader attitude."
+      ]
+    },
+    {
+      "id": "late_work",
+      "tab": "info",
+      "order": 70,
+      "source": "global",
+      "title": "Late Work Policy",
+      "type": "mixed",
+      "paragraphs": [
+        "In order to receive full credit, assignments are due according to the date and time set by the professor. After the due date and time, the student is subject to the following reduction in possible credit:"
+      ],
+      "items": [
+        "Within 1 day late equals a reduction of 10%.",
+        "Within 2 days late equals a reduction of 20%.",
+        "Within 3 days late equals a reduction of 30%.",
+        "Within 4 days late equals a reduction of 40%.",
+        "Within 5 days late equals a reduction of 50%.",
+        "No credit for more than 5 days late."
+      ]
+    },
+    {
+      "id": "seu_policies",
+      "tab": "policies",
+      "order": 10,
+      "source": "global",
+      "title": "Southeastern University Academic Policies",
+      "type": "paragraphs",
+      "paragraphs": [
+        "View the official Southeastern University Academic Policies portal to review SEU's Mission and Vision Statements, Title IX Statement, Student Services, Class Participation, Official Email, MyFIRE Use, Technical Difficulties, Technical Support, Disability Statement, Academic Honesty, Course Evaluation, Official Withdrawal, Grading Scale, and Netiquette.",
+        "Institutional Policy Link: https://www.seu.edu/academic-policies"
+      ]
+    },
+    {
+      "id": "ala_legend",
+      "tab": "schedule",
+      "order": 10,
+      "source": "global",
+      "title": "Aim, Learn, and Apply Descriptions",
+      "type": "definitions",
+      "definitions": [
+        {
+          "term": "Aim",
+          "desc": "When you see the Aim badge, you will be introduced to topics and ideas that will be covered throughout this module. The AIM will also provide you with a glimpse into your learning objectives and an introduction to this module."
+        },
+        {
+          "term": "Learn",
+          "desc": "When you see the Learn badge, all of your reading assignments will be listed and may include additional resources that your instructor is providing to help you complete the activities and assessments for the module."
+        },
+        {
+          "term": "Apply",
+          "desc": "When you see the Apply badge, it will be time to demonstrate your learning for the module. The items here are those in which you'll be graded and may include discussions, activities, assignments, quizzes, exams, and projects."
+        }
+      ]
+    }
+  ]
+}

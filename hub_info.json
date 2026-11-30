@@ -1,0 +1,35 @@
+{
+  "officeHours": {
+    "title": "Instructor Office Hours & Contact Information",
+    "badge": "Spring Schedule",
+    "instructor": "Professor Dominic Stross, MS, CSCS — Chair & Associate Professor of Kinesiology",
+    "location": "Department of Kinesiology Faculty Offices (College of Natural & Health Sciences)",
+    "contact": "863-667-5276 | ddstross@seu.edu",
+    "hours": [
+      "Monday & Wednesday: 2:30 PM – 4:00 PM",
+      "Tuesday & Thursday: 2:00 PM – 4:00 PM",
+      "Friday: By Appointment"
+    ],
+    "note": "Drop-ins are welcome during posted hours. For advising holds or 4-year plan reviews, please schedule a 15-minute slot using the Advising portal below."
+  },
+  "advisingInfo": {
+    "title": "Kinesiology Academic Advising & Student Resources",
+    "badge": "All KINS Majors",
+    "intro": "Undergraduate Kinesiology majors (Pre-AT, Pre-OT, Exercise Science, Human Performance, and Strength & Conditioning) should review their degree audit and 4-year plan prior to registration.",
+    "checklist": [
+      "Review your JICS Degree Audit before your advising appointment.",
+      "Draft your proposed next-semester schedule using your 8-Semester Roadmap.",
+      "Verify clinical/field observation hours if enrolled in or preparing for KINS 4013 / KINS 4023."
+    ],
+    "links": [
+      {
+        "label": "Kinesiology Advising Hub (Google Sites)",
+        "url": "https://sites.google.com/seu.edu/kinesiology"
+      },
+      {
+        "label": "MyFire Kinesiology Info Hub",
+        "url": "https://myfire.seu.edu"
+      }
+    ]
+  }
+}

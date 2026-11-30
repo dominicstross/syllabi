@@ -1,0 +1,119 @@
+{
+  "term": "Spring 2027",
+  "lastUpdated": "2027-01-08",
+  "blocks": [
+    {
+      "id": "course_metadata",
+      "tab": "info",
+      "order": 10,
+      "source": "term",
+      "title": "Course Metadata & Instructor",
+      "type": "key_values",
+      "fields": [
+        { "label": "Format", "value": "16 week" },
+        { "label": "Course ID", "value": "KINS 4503" },
+        { "label": "Course Title", "value": "Design/Content of Personal Fitness and Weight Training" },
+        { "label": "College", "value": "College of Natural and Health Sciences, Department of Kinesiology" },
+        { "label": "Prerequisites", "value": "KINS 2203 Introduction to Kinesiology" },
+        { "label": "Credit Hours", "value": "3 Credit Hours" },
+        { "label": "Instructor", "value": "Professor Dominic Stross, MS, CSCS, Associate Professor" },
+        { "label": "Phone & Email", "value": "863-667-5276 | ddstross@seu.edu" }
+      ]
+    },
+    {
+      "id": "extra_credit",
+      "tab": "info",
+      "order": 80,
+      "source": "term",
+      "title": "Extra Credit",
+      "type": "paragraphs",
+      "paragraphs": [
+        "None Accepted."
+      ]
+    },
+    {
+      "id": "graded_items_summary",
+      "tab": "assessments",
+      "order": 10,
+      "source": "term",
+      "title": "Course Tasks & Graded Items Overview",
+      "type": "table",
+      "headers": ["Assessment Category", "Due Window", "Points"],
+      "rows": [
+        ["Student Acknowledgement Quiz (Attendance)", "Week 1 (Tue 01/21 at 11:55 PM EST)", "0 (Required)"],
+        ["Online Learning Modules (OLMs)", "Weekly per Schedule", "100"],
+        ["CSCS Practice Tests (1–5)", "Periodic per Schedule", "250"],
+        ["Program Design Project (12-Page Manual)", "Week 15", "100"],
+        ["Comprehensive Final Exam (Chp 21, 22)", "Finals Week", "100"]
+      ]
+    },
+    {
+      "id": "cscs_test_2",
+      "tab": "assessments",
+      "order": 30,
+      "source": "term",
+      "title": "CSCS Test 2 (100 Points)",
+      "type": "key_values",
+      "fields": [
+        { "label": "Assignment Name", "value": "CSCS Test 2" },
+        { "label": "Due Date", "value": "Wednesday, 04/26" },
+        { "label": "Points", "value": "100 Points" },
+        { "label": "Description", "value": "This final test will be in class and will be comprehensive. The best way to prepare is to study the three CSCS practice tests on MyFire in the Course Information folder." }
+      ]
+    }
+  ],
+  "modulesTerm": [
+    {
+      "week": 1,
+      "dates": "01/13 – 01/17",
+      "apply": [
+        "Complete Student Acknowledgement Quiz in BrightSpace for attendance (Due: Tuesday, 01/21 at 11:55 PM EST | Points: 0 — required to avoid automatic drop)"
+      ]
+    },
+    {
+      "week": 2,
+      "dates": "01/20 – 01/24",
+      "apply": [
+        "OLM Chp 2 (Due: 01/26)",
+        "CSCS Test 1 (Due: 01/26)"
+      ]
+    },
+    {
+      "week": 3,
+      "dates": "01/27 – 01/31",
+      "apply": [
+        "OLM Chp 3 (Due: 02/02)"
+      ]
+    },
+    {
+      "week": 8,
+      "dates": "03/03 – 03/07",
+      "apply": [
+        "No graded items due — Spring Break"
+      ]
+    },
+    {
+      "week": 9,
+      "dates": "03/10 – 03/14",
+      "apply": [
+        "OLM Chp 17 (Due: 03/16)"
+      ]
+    },
+    {
+      "week": 15,
+      "dates": "04/21 – 04/25",
+      "apply": [
+        "OLM Chp 21 (Due: 04/27)",
+        "Program Design Project Final Paper Due via MyFire"
+      ]
+    },
+    {
+      "week": 16,
+      "dates": "04/28 – 04/30",
+      "apply": [
+        "Final Exam: Chp 21, 22",
+        "CSCS Test 5 (Due: 05/02)"
+      ]
+    }
+  ]
+}

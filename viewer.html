@@ -1,0 +1,2060 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Course Syllabus Viewer</title>
+  <!-- Client-side DOCX generator -->
+  <script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --primary-light: #2c5282;
+      --accent: #b83227;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d1d5db;
+      --aim-bg: #eff6ff;
+      --aim-border: #3b82f6;
+      --learn-bg: #f0fdf4;
+      --learn-border: #22c55e;
+      --apply-bg: #fef2f2;
+      --apply-border: #ef4444;
+      --current-bg: #ecfdf5;
+      --current-border: #10b981;
+      --highlight: #fef08a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    /* Header */
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 1.25rem 1.5rem;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .course-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.35rem;
+    }
+
+    .back-link {
+      display: inline-block;
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-right: 0.65rem;
+      margin-bottom: 0.35rem;
+      padding: 0.18rem 0.55rem;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .back-link:hover {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 700;
+    }
+
+    .sub-meta {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      margin-top: 0.2rem;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+    }
+
+    .course-select {
+      padding: 0.5rem 0.75rem;
+      border-radius: 6px;
+      border: 1px solid #94a3b8;
+      background: #fff;
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      max-width: 260px;
+    }
+
+    .search-box {
+      position: relative;
+    }
+
+    .search-box input {
+      padding: 0.5rem 2rem 0.5rem 0.85rem;
+      border-radius: 6px;
+      border: 1px solid #94a3b8;
+      font-size: 0.9rem;
+      width: 220px;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: #fff;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25);
+    }
+
+    .clear-search {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 1rem;
+      display: none;
+    }
+
+    .btn {
+      padding: 0.52rem 0.95rem;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn-accent:hover {
+      background: #991b1b;
+    }
+
+    .btn-dark {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-dark:hover {
+      background: var(--primary-light);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: #f3f4f6;
+    }
+
+    .btn-sm {
+      padding: 0.35rem 0.7rem;
+      font-size: 0.8rem;
+    }
+
+    /* Navigation Tabs */
+    .tabs-bar {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .tabs-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      overflow-x: auto;
+      padding: 0 1.5rem;
+      gap: 0.25rem;
+    }
+
+    .tab-btn {
+      padding: 0.9rem 1.25rem;
+      border: none;
+      background: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .tab-btn:hover {
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--accent);
+    }
+
+    .match-pill {
+      background: var(--highlight);
+      color: #713f12;
+      font-size: 0.75rem;
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1180px;
+      margin: 1.5rem auto 3rem;
+      padding: 0 1.5rem;
+    }
+
+    .pane-controls {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    /* Collapsible Accordion Cards */
+    .block-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+      overflow: hidden;
+    }
+
+    .block-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.35rem;
+      background: #fff;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.15s;
+    }
+
+    .block-header:hover {
+      background: #f8fafc;
+    }
+
+    .block-header-left {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .chevron {
+      display: inline-block;
+      font-size: 0.8rem;
+      color: var(--primary);
+      transition: transform 0.2s ease;
+      width: 1rem;
+      text-align: center;
+    }
+
+    .block-card.collapsed .chevron,
+    .week-card.collapsed .chevron {
+      transform: rotate(-90deg);
+    }
+
+    .block-header h2 {
+      margin: 0;
+      font-size: 1.12rem;
+      color: var(--primary);
+    }
+
+    .block-body {
+      padding: 0.25rem 1.5rem 1.35rem;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .block-card.collapsed .block-body,
+    .week-card.collapsed .ala-grid {
+      display: none !important;
+    }
+
+    .source-tag {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    .source-global {
+      background: #e0e7ff;
+      color: #3730a3;
+    }
+
+    .source-core {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .source-term {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    /* Key-Value Grid */
+    .kv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.75rem 1.25rem;
+      margin-top: 0.75rem;
+    }
+
+    .kv-item {
+      border-left: 3px solid var(--primary-light);
+      padding-left: 0.75rem;
+    }
+
+    .kv-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .kv-value {
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      margin-top: 0.75rem;
+    }
+
+    th,
+    td {
+      border: 1px solid var(--border);
+      padding: 0.65rem 0.85rem;
+      text-align: left;
+    }
+
+    th {
+      background: #f8fafc;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Aim-Learn-Apply Schedule */
+    .schedule-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 1.25rem 0 1rem;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .week-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 0.9rem;
+      overflow: hidden;
+    }
+
+    .week-card.current-week {
+      border: 2px solid var(--current-border);
+      box-shadow: 0 3px 10px rgba(16, 185, 129, 0.14);
+    }
+
+    .week-header {
+      background: #f8fafc;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .week-header:hover {
+      background: #f1f5f9;
+    }
+
+    .week-card.current-week .week-header {
+      background: var(--current-bg);
+    }
+
+    .week-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .week-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    .current-badge {
+      background: var(--current-border);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.15rem 0.55rem;
+      border-radius: 4px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .week-dates {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .ala-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      padding: 1.1rem 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .ala-grid.apply-only {
+      grid-template-columns: 1fr;
+    }
+
+    .ala-grid.apply-only .ala-box.aim,
+    .ala-grid.apply-only .ala-box.learn {
+      display: none;
+    }
+
+    @media (max-width: 820px) {
+      .ala-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .ala-box {
+      border-radius: 6px;
+      padding: 0.85rem 1rem;
+      border-left: 4px solid;
+    }
+
+    .ala-box.aim {
+      background: var(--aim-bg);
+      border-color: var(--aim-border);
+    }
+
+    .ala-box.learn {
+      background: var(--learn-bg);
+      border-color: var(--learn-border);
+    }
+
+    .ala-box.apply {
+      background: var(--apply-bg);
+      border-color: var(--apply-border);
+    }
+
+    .ala-label {
+      font-weight: 800;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.45rem;
+      display: block;
+    }
+
+    .ala-box.aim .ala-label {
+      color: #1d4ed8;
+    }
+
+    .ala-box.learn .ala-label {
+      color: #15803d;
+    }
+
+    .ala-box.apply .ala-label {
+      color: #b91c1c;
+    }
+
+    .ala-box ul {
+      margin: 0;
+      padding-left: 1.15rem;
+      font-size: 0.9rem;
+    }
+
+    .ala-box li {
+      margin-bottom: 0.35rem;
+    }
+
+    /* Roman Numeral Outline */
+    .outline-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem 1.25rem;
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+    }
+
+    .outline-line {
+      padding: 0.15rem 0;
+    }
+
+    .indent-0 {
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 0.5rem;
+    }
+
+    .indent-1 {
+      padding-left: 1.5rem;
+      font-weight: 600;
+    }
+
+    .indent-2 {
+      padding-left: 3rem;
+      color: #374151;
+    }
+
+    mark {
+      background: var(--highlight);
+      color: inherit;
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+
+    /* Hidden Admin Markdown Editor Drawer (?edit=1) */
+    .editor-panel {
+      display: none;
+      background: #1e293b;
+      color: #f8fafc;
+      border-bottom: 3px solid var(--accent);
+      padding: 1.25rem 1.5rem;
+    }
+
+    .editor-panel.open {
+      display: block;
+    }
+
+    .editor-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .editor-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .editor-top h3 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .editor-help {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      margin-bottom: 0.65rem;
+    }
+
+    textarea#mdEditor {
+      width: 100%;
+      height: 360px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      background: #0f172a;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 0.9rem;
+      resize: vertical;
+    }
+
+    /* Document Preview Modal (Print / PDF / .docx) */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      z-index: 100;
+      overflow-y: auto;
+      padding: 1.5rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .modal-window {
+      background: #e2e8f0;
+      width: 100%;
+      max-width: 920px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+      margin-bottom: 2rem;
+    }
+
+    .modal-toolbar {
+      background: var(--primary);
+      color: #fff;
+      padding: 0.9rem 1.35rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .modal-toolbar h3 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .doc-paper {
+      background: #fff;
+      margin: 1.5rem auto;
+      padding: 2.5rem 3rem;
+      max-width: 816px;
+      /* 8.5in at 96dpi */
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+      font-family: "Times New Roman", Times, serif;
+      color: #1f2937;
+      font-size: 11pt;
+      line-height: 1.45;
+    }
+
+    .doc-paper h1.doc-title {
+      color: #b83227;
+      font-size: 20pt;
+      margin: 0 0 0.25rem;
+    }
+
+    .doc-paper .doc-subtitle {
+      font-style: italic;
+      color: #555;
+      margin-bottom: 1.25rem;
+      border-bottom: 2px solid #b83227;
+      padding-bottom: 0.5rem;
+    }
+
+    .doc-paper h2.doc-h1 {
+      color: #b83227;
+      font-size: 16pt;
+      margin: 1.4rem 0 0.5rem;
+      border-bottom: 1px solid #d1d5db;
+      padding-bottom: 0.2rem;
+    }
+
+    .doc-paper h3.doc-h2 {
+      color: #b83227;
+      font-size: 13pt;
+      margin: 1rem 0 0.35rem;
+    }
+
+    .doc-paper table {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 10pt;
+      margin: 0.65rem 0 1rem;
+    }
+
+    .doc-paper th {
+      background: #f3f4f6;
+      color: #1f2937;
+    }
+
+    @media (max-width: 680px) {
+      .doc-paper {
+        padding: 1.25rem;
+        margin: 0.75rem;
+      }
+    }
+
+    footer {
+      max-width: 1180px;
+      margin: 0 auto 2rem;
+      padding: 0 1.5rem;
+      color: var(--muted);
+      font-size: 0.84rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* Clean Print / Save-as-PDF Stylesheet */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+
+      #previewModal,
+      #previewModal * {
+        visibility: visible;
+      }
+
+      #previewModal {
+        position: static;
+        background: #fff;
+        padding: 0;
+        display: block !important;
+      }
+
+      .modal-window {
+        box-shadow: none;
+        max-width: 100%;
+        background: #fff;
+      }
+
+      .modal-toolbar {
+        display: none !important;
+      }
+
+      .doc-paper {
+        box-shadow: none;
+        margin: 0;
+        padding: 0;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div>
+        <a href="index.html" class="back-link">&larr; All Courses</a>
+        <span class="course-badge" id="hdrCourseId">KINS 4503</span>
+        <h1 id="hdrCourseTitle">Loading Syllabus...</h1>
+        <div class="sub-meta" id="hdrSubMeta">Southeastern University</div>
+      </div>
+      <div class="toolbar">
+        <select id="courseSwitcher" class="course-select" title="Switch Course Syllabus"
+          aria-label="Switch Course Syllabus"></select>
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Search syllabus..." />
+          <button class="clear-search" id="clearSearchBtn" title="Clear search">&times;</button>
+        </div>
+        <button class="btn btn-accent" id="openPreviewBtn">Preview / Export Syllabus</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hidden Admin Markdown <-> JSON Editor (Accessible ONLY via ?edit=1) -->
+  <section class="editor-panel" id="editorPanel">
+    <div class="editor-inner">
+      <div class="editor-top">
+        <h3>Instructor Admin: Bidirectional Markdown &harr; Split-JSON Editor</h3>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button class="btn btn-accent" id="applyMdBtn">Apply Markdown to Live Preview</button>
+          <button class="btn" id="exportJsonBtn">Export Split JSONs (3 Files)</button>
+          <button class="btn" id="downloadMdBtn">Download .md</button>
+          <button class="btn" id="closeEditorBtn">Close Editor</button>
+        </div>
+      </div>
+      <div class="editor-help">
+        Hidden from students (requires <code>?edit=1</code> in URL). Tags <code>[global]</code>, <code>[core]</code>,
+        and <code>[term]</code> route each block back into its corresponding JSON file when exported.
+      </div>
+      <textarea id="mdEditor" spellcheck="false"></textarea>
+    </div>
+  </section>
+
+  <nav class="tabs-bar">
+    <div class="tabs-inner" id="tabsContainer"></div>
+  </nav>
+
+  <main id="mainContent"></main>
+
+  <!-- Full Document Preview Modal (Print / PDF / .docx) -->
+  <div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="previewModalTitle">
+    <div class="modal-window">
+      <div class="modal-toolbar">
+        <h3 id="previewModalTitle">Syllabus Document Preview</h3>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button class="btn" id="printPdfBtn">Print / Save as PDF</button>
+          <button class="btn btn-accent" id="downloadDocxBtn">Download .docx</button>
+          <button class="btn" id="closePreviewBtn">Close</button>
+        </div>
+      </div>
+      <div class="doc-paper" id="docPreviewPaper"></div>
+    </div>
+  </div>
+
+  <footer>
+    <span id="footerInstitution">Southeastern University — Department of Kinesiology</span>
+    <span id="footerUpdated">Last Updated: —</span>
+  </footer>
+
+  <script>
+    // ============================================================================
+    // EMBEDDED FALLBACK DATA (Used automatically if opened via file:// without server)
+    // ============================================================================
+    const FALLBACK_COURSES = [
+      { id: "kins4503", label: "KINS 4503 — Personal Fitness & Weight Training" },
+      { id: "kins4403", label: "KINS 4403 — Physiology of Exercise" },
+      { id: "kins2203", label: "KINS 2203 — Introduction to Kinesiology" }
+    ];
+
+    const FALLBACK_GLOBAL = {
+      meta: { version: "2026-2027", institution: "Southeastern University" },
+      blocks: [
+        {
+          id: "course_workload", tab: "info", order: 30, source: "global",
+          title: "Course Workload & Expectations", type: "bullets",
+          items: [
+            "Spend a minimum of two hours outside of class studying for each hour of classroom time.",
+            "Exhibit classroom behavior that is respectful to faculty and fellow students.",
+            "Arrive at class on time, actively participate in class, and not leave class early.",
+            "Keep up with assigned readings and complete assignments on time. Contribute fully to team assignments.",
+            "Respect the university's staff and be responsible stewards of its facilities. Cultivate a servant leader attitude."
+          ]
+        },
+        {
+          id: "late_work", tab: "info", order: 70, source: "global",
+          title: "Late Work Policy", type: "mixed",
+          paragraphs: ["In order to receive full credit, assignments are due according to the date and time set by the professor. After the due date and time, the student is subject to the following reduction in possible credit:"],
+          items: [
+            "Within 1 day late equals a reduction of 10%.",
+            "Within 2 days late equals a reduction of 20%.",
+            "Within 3 days late equals a reduction of 30%.",
+            "Within 4 days late equals a reduction of 40%.",
+            "Within 5 days late equals a reduction of 50%.",
+            "No credit for more than 5 days late."
+          ]
+        },
+        {
+          id: "seu_policies", tab: "policies", order: 10, source: "global",
+          title: "Southeastern University Academic Policies", type: "paragraphs",
+          paragraphs: [
+            "View the official Southeastern University Academic Policies portal to review SEU's Mission and Vision Statements, Title IX Statement, Student Services, Class Participation, Official Email, MyFIRE Use, Technical Difficulties, Technical Support, Disability Statement, Academic Honesty, Course Evaluation, Official Withdrawal, Grading Scale, and Netiquette.",
+            "Institutional Policy Link: https://www.seu.edu/academic-policies"
+          ]
+        },
+        {
+          id: "ala_legend", tab: "schedule", order: 10, source: "global",
+          title: "Aim, Learn, and Apply Descriptions", type: "definitions",
+          definitions: [
+            { term: "Aim", desc: "When you see the Aim badge, you will be introduced to topics and ideas that will be covered throughout this module. The AIM will also provide you with a glimpse into your learning objectives and an introduction to this module." },
+            { term: "Learn", desc: "When you see the Learn badge, all of your reading assignments will be listed and may include additional resources that your instructor is providing to help you complete the activities and assessments for the module." },
+            { term: "Apply", desc: "When you see the Apply badge, it will be time to demonstrate your learning for the module. The items here are those in which you'll be graded and may include discussions, activities, assignments, quizzes, exams, and projects." }
+          ]
+        }
+      ]
+    };
+
+    const FALLBACK_CORE = {
+      courseId: "KINS 4503",
+      courseTitle: "Design/Content of Personal Fitness and Weight Training",
+      tabOrder: [
+        { id: "info", label: "1. Course Info" },
+        { id: "policies", label: "2. SEU Policies" },
+        { id: "schedule", label: "3. Course Schedule" },
+        { id: "assessments", label: "4. Assessments" }
+      ],
+      blocks: [
+        {
+          id: "course_description", tab: "info", order: 20, source: "core",
+          title: "Course Description", type: "paragraphs",
+          paragraphs: [
+            "In this course students will obtain detailed knowledge of the essentials of exercise science in order to design appropriate, effective, and safe long-term exercise programs.",
+            "This course provides each student with the opportunity to design a fitness program for a specific sport or training goal. At the end of the semester, the student will have a personal fitness manual for their specific sport or training goal that they created through personal research."
+          ]
+        },
+        {
+          id: "course_materials", tab: "info", order: 40, source: "core",
+          title: "Course Materials", type: "mixed",
+          paragraphs: [
+            "Required Text: Haff, G., & Triplett, N.T. (2016). Essentials of strength training and conditioning (4th Ed.). Champaign, IL: Human Kinetics.",
+            "Required and optional textbooks are accessed and ordered through SEU's bookstore.",
+            "Disclaimer: The resources utilized in this course provide information, thoughts and insights that should encourage critical thinking on the part of the student. Please note as well that as an Assembly of God institution, Southeastern University does not necessarily endorse specific personal, religious, philosophical, or political positions found in these resources."
+          ],
+          items: [
+            "Recommended: Note-taking tools",
+            "Recommended: A personal computer with Zotero reference management software installed"
+          ]
+        },
+        {
+          id: "learning_outcomes", tab: "info", order: 60, source: "core",
+          title: "Intended Learning Outcomes", type: "numbered",
+          intro: "As a result of reading, study, and assessments in this course, the student should be able to:",
+          items: [
+            "Analyze the biomechanical, bioenergetic, and physiological demands of specific sports and athletic populations.",
+            "Design evidence-based resistance, plyometric, speed/agility, and aerobic endurance training prescriptions.",
+            "Apply principles of progressive overload, specificity, and periodization across macrocycles, mesocycles, and microcycles.",
+            "Evaluate exercise technique, testing protocols, and program variables using NSCA CSCS standards.",
+            "Synthesize peer-reviewed exercise science literature into a comprehensive, APA-formatted sport training manual."
+          ]
+        },
+        {
+          id: "program_design_project", tab: "assessments", order: 20, source: "core",
+          title: "Program Design Project (100 Points)", type: "project_outline",
+          paragraphs: [
+            "This project will be an exercise prescription of the student's design, using information learned throughout the course. All class activities will prepare the student for this project.",
+            "The grading of this assignment will include a review of each component of the assignment: summary, evaluation, and quality of writing. The paper should be at least 12 pages in APA format, double-spaced, 12 pt. Times New Roman font, and normal margins. The paper will have a cover page and reference page with at least 15 works cited.",
+            "The final project will be submitted via MyFire by the assignment deadline."
+          ],
+          outline: [
+            "I. Demands of your sport",
+            "  a. Briefly highlight the different types of activities of your sport",
+            "    i. Sprinting", "    ii. Continuous running", "    iii. Jumping", "    iv. Kicking", "    v. Twisting", "    vi. Etc.",
+            "  b. Explain the physical demands of your chosen sport",
+            "    i. Energy system demands", "    ii. Muscular strength demands", "    iii. Muscular power demands", "    iv. Muscular hypertrophy demands", "    v. Muscular endurance demands", "    vi. Speed and agility demands", "    vii. Aerobic endurance demands",
+            "II. Resistance Training",
+            "  a. Describe resistance training.", "  b. Describe the benefits of resistance training for your sport.", "  c. Describe the importance of hypertrophy, muscular strength, power, and endurance for your sport.", "  d. List all the exercises you will use to strengthen the major muscles of the body.", "  e. List the appropriate amount of resistance to be used for each exercise.", "  f. Sets and Reps scheme to develop each (hypertrophy, strength, power, endurance) that is important.", "  g. Will you use the same sets and reps scheme year-round or will you periodize each of the important components?", "  h. Discuss how you plan to utilize the concept of progressive resistance training. When will you make the changes? What will you change? Why is this important?",
+            "III. Plyometric Training",
+            "  a. Describe plyometrics.", "  b. Describe the benefits of plyometrics for your sport.", "  c. Does your sport require both upper- and lower-body plyometrics?", "  d. What is the frequency of plyometric training for your sport?", "  e. What is the volume of plyometric training for your sport?", "  f. List all the exercises you will use to develop the stretch-reflex.", "  g. List the number of sets of repetitions for each exercise.", "  h. Discuss how you plan to utilize the concept of progressive resistance training. When will you make the changes? What will you change? Why is this important?",
+            "IV. Speed and Agility Training",
+            "  a. Describe speed and agility.", "  b. Describe the benefits of speed and agility for your sport.", "  c. List the exercises you will use to develop speed and agility.", "  d. List the number of sets of repetitions for each exercise.", "  e. Discuss how you plan to utilize the concept of progressive resistance training. When will you make the changes? What will you change? Why is this important?",
+            "V. Aerobic Endurance Training",
+            "  a. Describe aerobic endurance training.", "  b. Describe the benefits of aerobic training for your sport.", "  c. What type of training will you use? (Long slow distance, Intervals, Pace/Tempo, Fartlek, etc.)", "  d. How often will the sessions be and why?", "  e. How long will each session be and why?", "  f. List your target heart rate and how you plan to incorporate cardiovascular conditioning as part of your program.",
+            "VI. Conclusion"
+          ]
+        }
+      ],
+      modulesCore: [
+        { week: 1, topic: "Course Orientation & Research Groups", aim: ["Discuss the course syllabus and semester expectations", "Introduce instructor and students", "Establish research groups"], learn: ["Read: Course Syllabus", "Purchase: Required course textbooks and materials"] },
+        { week: 2, topic: "Goals and Planning: Structure & Function of Body Systems", aim: ["Describe both the macrostructure and microstructure of muscle and bone", "Describe the sliding-filament theory of muscular contraction", "Describe the specific morphological and physiological characteristics of different muscle fiber types and predict their relative involvement in different sport events", "Describe the anatomical and physiological characteristics of the cardiovascular and respiratory system"], learn: ["Read: Chapter 1 & Chapter 2 Biomechanics of Resistance Exercises"] },
+        { week: 3, topic: "Goals and Planning: Biomechanics & Bioenergetics", aim: ["Identify the major components of skeletal musculature and differentiate the various types of levers of the musculoskeletal system", "Identify primary anatomical movements during sport activities and exercises, and calculate linear and rotational work and power", "Describe the factors contributing to human strength and power", "Evaluate resistive force and power patterns of exercise devices", "Identify factors of importance for joint biomechanics with exercise"], learn: ["Read: Chapter 3 Bioenergetics of Exercise and Training"] },
+        { week: 8, topic: "Spring Break", aim: ["No formal class meetings — Spring Break"], learn: ["Spring Break (No new readings)"] },
+        { week: 9, topic: "Program Design for Resistance Training", aim: ["Apply needs analysis, exercise selection, training frequency, exercise order, training load, volume, and rest periods to resistance training programs"], learn: ["Read: Chapter 17 Program Design for Resistance Training"] },
+        { week: 15, topic: "Aerobic Endurance Program Design & Periodization", aim: ["Discuss the factors related to aerobic endurance performance and select appropriate training modes", "Set aerobic endurance training frequency, duration, and intensity based on training status, sport season, and recovery requirements", "Describe the various types of aerobic endurance programs and apply program design variables based on the sport season", "Address cross-training, detraining, tapering, supplemental resistance training, and altitude when designing an aerobic endurance training program"], learn: ["Read: Chapter 20 & Chapter 21 Periodization"] },
+        { week: 16, topic: "Finals Week", aim: ["Demonstrate comprehensive mastery of strength and conditioning principles"], learn: ["Study for Final Exam and CSCS Test 5"] }
+      ]
+    };
+
+    const FALLBACK_TERM = {
+      term: "Spring 2027",
+      lastUpdated: "2027-01-08",
+      blocks: [
+        {
+          id: "course_metadata", tab: "info", order: 10, source: "term",
+          title: "Course Metadata & Instructor", type: "key_values",
+          fields: [
+            { label: "Format", value: "16 week" },
+            { label: "Course ID", "value": "KINS 4503" },
+            { label: "Course Title", value: "Design/Content of Personal Fitness and Weight Training" },
+            { label: "College", value: "College of Natural and Health Sciences, Department of Kinesiology" },
+            { label: "Prerequisites", value: "KINS 2203 Introduction to Kinesiology" },
+            { label: "Credit Hours", value: "3 Credit Hours" },
+            { label: "Instructor", value: "Professor Dominic Stross, MS, CSCS, Associate Professor" },
+            { label: "Phone & Email", value: "863-667-5276 | ddstross@seu.edu" }
+          ]
+        },
+        {
+          id: "extra_credit", tab: "info", order: 80, source: "term",
+          title: "Extra Credit", type: "paragraphs",
+          paragraphs: ["None Accepted."]
+        },
+        {
+          id: "graded_items_summary", tab: "assessments", order: 10, source: "term",
+          title: "Course Tasks & Graded Items Overview", type: "table",
+          headers: ["Assessment Category", "Due Window", "Points"],
+          rows: [
+            ["Student Acknowledgement Quiz (Attendance)", "Week 1 (Tue 01/21 at 11:55 PM EST)", "0 (Required)"],
+            ["Online Learning Modules (OLMs)", "Weekly per Schedule", "100"],
+            ["CSCS Practice Tests (1–5)", "Periodic per Schedule", "250"],
+            ["Program Design Project (12-Page Manual)", "Week 15", "100"],
+            ["Comprehensive Final Exam (Chp 21, 22)", "Finals Week", "100"]
+          ]
+        },
+        {
+          id: "cscs_test_2", tab: "assessments", order: 30, source: "term",
+          title: "CSCS Test 2 (100 Points)", type: "key_values",
+          fields: [
+            { label: "Assignment Name", value: "CSCS Test 2" },
+            { label: "Due Date", value: "Wednesday, 04/26" },
+            { label: "Points", value: "100 Points" },
+            { label: "Description", value: "This final test will be in class and will be comprehensive. The best way to prepare is to study the three CSCS practice tests on MyFire in the Course Information folder." }
+          ]
+        }
+      ],
+      modulesTerm: [
+        { week: 1, dates: "01/13 – 01/17", startDate: "2027-01-13", endDate: "2027-01-19", apply: ["Complete Student Acknowledgement Quiz in BrightSpace for attendance (Due: Tuesday, 01/21 at 11:55 PM EST | Points: 0 — required to avoid automatic drop)"] },
+        { week: 2, dates: "01/20 – 01/24", startDate: "2027-01-20", endDate: "2027-01-26", apply: ["OLM Chp 2 (Due: 01/26)", "CSCS Test 1 (Due: 01/26)"] },
+        { week: 3, dates: "01/27 – 01/31", startDate: "2027-01-27", endDate: "2027-02-02", apply: ["OLM Chp 3 (Due: 02/02)"] },
+        { week: 8, dates: "03/03 – 03/07", startDate: "2027-03-03", endDate: "2027-03-09", apply: ["No graded items due — Spring Break"] },
+        { week: 9, dates: "03/10 – 03/14", startDate: "2027-03-10", endDate: "2027-03-16", apply: ["OLM Chp 17 (Due: 03/16)"] },
+        { week: 15, dates: "04/21 – 04/25", startDate: "2027-04-21", endDate: "2027-04-27", apply: ["OLM Chp 21 (Due: 04/27)", "Program Design Project Final Paper Due via MyFire"] },
+        { week: 16, dates: "04/28 – 04/30", startDate: "2027-04-28", endDate: "2027-05-03", apply: ["Final Exam: Chp 21, 22", "CSCS Test 5 (Due: 05/02)"] }
+      ]
+    };
+
+    // ============================================================================
+    // APPLICATION STATE
+    // ============================================================================
+    let state = {
+      courses: [],
+      currentSlug: "kins4503",
+      globalData: null,
+      coreData: null,
+      termData: null,
+      mergedBlocks: [],
+      mergedModules: [],
+      activeTab: "info",
+      searchQuery: "",
+      applyOnly: false,
+      collapsedBlocks: new Set(),
+      collapsedWeeks: new Set()
+    };
+
+    // ============================================================================
+    // INITIALIZATION & COURSE SWITCHING
+    // ============================================================================
+    async function init() {
+      const params = new URLSearchParams(window.location.search);
+      state.currentSlug = (params.get("course") || "kins4503").toLowerCase();
+
+      try {
+        const cListRes = await fetch("courses.json");
+        if (!cListRes.ok) throw new Error("No courses.json");
+        state.courses = await cListRes.json();
+      } catch {
+        state.courses = FALLBACK_COURSES;
+      }
+
+      populateCourseSwitcher();
+      await loadCourseData(state.currentSlug);
+
+      // Admin editor ONLY opens if ?edit=1 is explicitly in the URL
+      if (params.get("edit") === "1") {
+        openMarkdownEditor();
+      }
+    }
+
+    function populateCourseSwitcher() {
+      const select = document.getElementById("courseSwitcher");
+      select.innerHTML = "";
+      state.courses.forEach(c => {
+        const opt = document.createElement("option");
+        opt.value = c.id.toLowerCase();
+        opt.textContent = c.label;
+        if (opt.value === state.currentSlug) opt.selected = true;
+        select.appendChild(opt);
+      });
+
+      select.onchange = async (e) => {
+        state.currentSlug = e.target.value;
+        const url = new URL(window.location);
+        url.searchParams.set("course", state.currentSlug);
+        window.history.replaceState({}, "", url);
+        state.collapsedBlocks.clear();
+        state.collapsedWeeks.clear();
+        await loadCourseData(state.currentSlug);
+        if (document.getElementById("editorPanel").classList.contains("open")) {
+          document.getElementById("mdEditor").value = jsonToMarkdown();
+        }
+      };
+    }
+
+    async function loadCourseData(courseSlug) {
+      try {
+        const [gRes, cRes, tRes] = await Promise.all([
+          fetch("global.json"),
+          fetch(`${courseSlug}_core.json`),
+          fetch(`${courseSlug}_term.json`)
+        ]);
+        if (!gRes.ok || !cRes.ok || !tRes.ok) throw new Error("Fetch failed");
+        state.globalData = await gRes.json();
+        state.coreData = await cRes.json();
+        state.termData = await tRes.json();
+      } catch (err) {
+        console.warn(`Using fallback data for ${courseSlug}:`, err.message);
+        state.globalData = JSON.parse(JSON.stringify(FALLBACK_GLOBAL));
+        state.coreData = JSON.parse(JSON.stringify(FALLBACK_CORE));
+        state.termData = JSON.parse(JSON.stringify(FALLBACK_TERM));
+      }
+
+      mergeSyllabusData();
+      applyAutoWeekCollapse();
+      renderAll();
+    }
+
+    function getWeekStatus(mod) {
+      if (!mod.startDate || !mod.endDate) return "upcoming";
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const start = new Date(mod.startDate + "T00:00:00");
+      const end = new Date(mod.endDate + "T23:59:59");
+      if (today >= start && today <= end) return "current";
+      if (today > end) return "past";
+      return "upcoming";
+    }
+
+    function applyAutoWeekCollapse() {
+      // Automatically collapse past weeks when a semester is actively underway
+      const hasCurrentOrPast = state.mergedModules.some(m => getWeekStatus(m) === "current");
+      if (hasCurrentOrPast) {
+        state.mergedModules.forEach(m => {
+          if (getWeekStatus(m) === "past") {
+            state.collapsedWeeks.add(m.week);
+          }
+        });
+      }
+    }
+
+    function mergeSyllabusData() {
+      const allBlocks = [
+        ...(state.globalData.blocks || []),
+        ...(state.coreData.blocks || []),
+        ...(state.termData.blocks || [])
+      ];
+      state.mergedBlocks = allBlocks.sort((a, b) => (a.order || 99) - (b.order || 99));
+
+      const termMap = new Map();
+      (state.termData.modulesTerm || []).forEach(m => termMap.set(m.week, m));
+
+      state.mergedModules = (state.coreData.modulesCore || []).map(coreMod => {
+        const tMod = termMap.get(coreMod.week) || { dates: "TBD", apply: [] };
+        return {
+          week: coreMod.week,
+          topic: coreMod.topic,
+          dates: tMod.dates,
+          startDate: tMod.startDate || "",
+          endDate: tMod.endDate || "",
+          aim: coreMod.aim || [],
+          learn: coreMod.learn || [],
+          apply: tMod.apply || []
+        };
+      }).sort((a, b) => a.week - b.week);
+
+      document.getElementById("hdrCourseId").textContent = `${state.coreData.courseId} • ${state.termData.term}`;
+      document.getElementById("hdrCourseTitle").textContent = state.coreData.courseTitle;
+      document.getElementById("hdrSubMeta").textContent = `${state.globalData.meta.institution} • Academic Year ${state.globalData.meta.version}`;
+      document.getElementById("footerUpdated").textContent = `Last Updated: ${state.termData.lastUpdated}`;
+      document.title = `${state.coreData.courseId} Syllabus (${state.termData.term})`;
+    }
+
+    // ============================================================================
+    // RENDERING ENGINE (WITH COLLAPSIBLE ACCORDIONS)
+    // ============================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function highlightText(text) {
+      const safe = escapeHtml(text);
+      const q = state.searchQuery.trim();
+      if (!q) return safe;
+      const escapedQ = q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      return safe.replace(new RegExp(`(${escapedQ})`, "gi"), "<mark>$1</mark>");
+    }
+
+    function objectMatchesQuery(obj, q) {
+      if (!q) return false;
+      return JSON.stringify(obj).toLowerCase().includes(q.toLowerCase());
+    }
+
+    function countMatchesInTab(tabId) {
+      const q = state.searchQuery.trim().toLowerCase();
+      if (!q) return 0;
+      let blob = state.mergedBlocks
+        .filter(b => b.tab === tabId)
+        .map(b => JSON.stringify(b))
+        .join(" ");
+      if (tabId === "schedule") {
+        blob += " " + JSON.stringify(state.mergedModules);
+      }
+      const matches = blob.toLowerCase().match(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g"));
+      return matches ? matches.length : 0;
+    }
+
+    function renderAll() {
+      renderTabs();
+      renderMain();
+    }
+
+    function renderTabs() {
+      const container = document.getElementById("tabsContainer");
+      container.innerHTML = "";
+      const tabs = state.coreData.tabOrder || [];
+
+      tabs.forEach(tab => {
+        const btn = document.createElement("button");
+        btn.className = `tab-btn ${state.activeTab === tab.id ? "active" : ""}`;
+        const matches = countMatchesInTab(tab.id);
+        btn.innerHTML = `${escapeHtml(tab.label)}${matches > 0 ? `<span class="match-pill">${matches}</span>` : ""}`;
+        btn.onclick = () => {
+          state.activeTab = tab.id;
+          renderAll();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function renderMain() {
+      const main = document.getElementById("mainContent");
+      main.innerHTML = "";
+      const tabs = state.coreData.tabOrder || [];
+      const q = state.searchQuery.trim();
+
+      tabs.forEach(tab => {
+        const pane = document.createElement("div");
+        pane.className = "tab-pane";
+        pane.style.display = state.activeTab === tab.id ? "block" : "none";
+
+        const tabBlocks = state.mergedBlocks.filter(b => b.tab === tab.id);
+
+        // Expand All / Collapse All bar for each tab
+        const paneControls = document.createElement("div");
+        paneControls.className = "pane-controls";
+        paneControls.innerHTML = `
+      <button class="btn btn-outline btn-sm" data-action="expand-all">Expand All</button>
+      <button class="btn btn-outline btn-sm" data-action="collapse-all">Collapse All</button>
+    `;
+        paneControls.querySelector('[data-action="expand-all"]').onclick = () => {
+          tabBlocks.forEach(b => state.collapsedBlocks.delete(b.id));
+          if (tab.id === "schedule") state.mergedModules.forEach(m => state.collapsedWeeks.delete(m.week));
+          renderAll();
+        };
+        paneControls.querySelector('[data-action="collapse-all"]').onclick = () => {
+          tabBlocks.forEach(b => state.collapsedBlocks.add(b.id));
+          if (tab.id === "schedule") state.mergedModules.forEach(m => state.collapsedWeeks.add(m.week));
+          renderAll();
+        };
+        pane.appendChild(paneControls);
+
+        tabBlocks.forEach(block => {
+          // Auto-expand if search query matches inside this block
+          if (q && objectMatchesQuery(block, q)) {
+            state.collapsedBlocks.delete(block.id);
+          }
+          pane.appendChild(renderBlockCard(block));
+        });
+
+        if (tab.id === "schedule") {
+          pane.appendChild(renderScheduleSection(q));
+        }
+
+        main.appendChild(pane);
+      });
+    }
+
+    function renderBlockCard(block) {
+      const isCollapsed = state.collapsedBlocks.has(block.id);
+      const card = document.createElement("div");
+      card.className = `block-card ${isCollapsed ? "collapsed" : ""}`;
+
+      const sourceLabel = block.source === "global" ? "Global Policy" : block.source === "core" ? "Core Course" : "Term Specific";
+
+      const headerDiv = document.createElement("div");
+      headerDiv.className = "block-header";
+      headerDiv.innerHTML = `
+    <div class="block-header-left">
+      <span class="chevron">&#9660;</span>
+      <h2>${highlightText(block.title)}</h2>
+    </div>
+    <span class="source-tag source-${block.source}">${sourceLabel}</span>
+  `;
+      headerDiv.onclick = () => {
+        if (state.collapsedBlocks.has(block.id)) state.collapsedBlocks.delete(block.id);
+        else state.collapsedBlocks.add(block.id);
+        card.classList.toggle("collapsed");
+      };
+
+      const bodyDiv = document.createElement("div");
+      bodyDiv.className = "block-body";
+      bodyDiv.innerHTML = buildBlockBodyHtml(block);
+
+      card.appendChild(headerDiv);
+      card.appendChild(bodyDiv);
+      return card;
+    }
+
+    function buildBlockBodyHtml(block) {
+      if (block.type === "key_values") {
+        return `<div class="kv-grid">` + block.fields.map(f => `
+      <div class="kv-item">
+        <div class="kv-label">${highlightText(f.label)}</div>
+        <div class="kv-value">${highlightText(f.value)}</div>
+      </div>
+    `).join("") + `</div>`;
+      } else if (block.type === "paragraphs") {
+        return (block.paragraphs || []).map(p => `<p>${highlightText(p)}</p>`).join("");
+      } else if (block.type === "bullets") {
+        return `<ul>` + (block.items || []).map(i => `<li>${highlightText(i)}</li>`).join("") + `</ul>`;
+      } else if (block.type === "numbered") {
+        return (block.intro ? `<p>${highlightText(block.intro)}</p>` : "") +
+          `<ol>` + (block.items || []).map(i => `<li>${highlightText(i)}</li>`).join("") + `</ol>`;
+      } else if (block.type === "mixed") {
+        const paras = (block.paragraphs || []).map(p => `<p>${highlightText(p)}</p>`).join("");
+        const list = (block.items && block.items.length)
+          ? `<ul>` + block.items.map(i => `<li>${highlightText(i)}</li>`).join("") + `</ul>`
+          : "";
+        return paras + list;
+      } else if (block.type === "definitions") {
+        return `<div class="kv-grid">` + (block.definitions || []).map(d => `
+      <div class="kv-item">
+        <div class="kv-label">${highlightText(d.term)}</div>
+        <div class="kv-value" style="font-weight:400; font-size:0.9rem;">${highlightText(d.desc)}</div>
+      </div>
+    `).join("") + `</div>`;
+      } else if (block.type === "table") {
+        const ths = (block.headers || []).map(h => `<th>${highlightText(h)}</th>`).join("");
+        const trs = (block.rows || []).map(r => `<tr>` + r.map(c => `<td>${highlightText(c)}</td>`).join("") + `</tr>`).join("");
+        return `<table><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>`;
+      } else if (block.type === "project_outline") {
+        const paras = (block.paragraphs || []).map(p => `<p>${highlightText(p)}</p>`).join("");
+        const lines = (block.outline || []).map(line => {
+          const leadingSpaces = line.search(/\S/);
+          const indentClass = leadingSpaces >= 4 ? "indent-2" : leadingSpaces >= 2 ? "indent-1" : "indent-0";
+          return `<div class="outline-line ${indentClass}">${highlightText(line.trim())}</div>`;
+        }).join("");
+        return paras + `<div class="outline-box"><strong>Program Design Outline</strong>${lines}</div>`;
+      }
+      return "";
+    }
+
+    function renderScheduleSection(q) {
+      const wrapper = document.createElement("div");
+
+      const controls = document.createElement("div");
+      controls.className = "schedule-controls";
+      controls.innerHTML = `
+    <h2 style="margin:0; color:var(--primary); font-size:1.2rem;">Weekly Modules (Aim &bull; Learn &bull; Apply)</h2>
+    <button class="btn btn-outline btn-sm" id="toggleApplyBtn">
+      ${state.applyOnly ? "Show Full Aim / Learn / Apply View" : "Filter: Show Apply (Due Dates) Only"}
+    </button>
+  `;
+      wrapper.appendChild(controls);
+
+      controls.querySelector("#toggleApplyBtn").onclick = () => {
+        state.applyOnly = !state.applyOnly;
+        renderAll();
+      };
+
+      state.mergedModules.forEach(mod => {
+        if (q && objectMatchesQuery(mod, q)) {
+          state.collapsedWeeks.delete(mod.week);
+        }
+        const status = getWeekStatus(mod);
+        const isCollapsed = state.collapsedWeeks.has(mod.week);
+
+        const wCard = document.createElement("div");
+        wCard.className = `week-card ${status === "current" ? "current-week" : ""} ${isCollapsed ? "collapsed" : ""}`;
+
+        const wHeader = document.createElement("div");
+        wHeader.className = "week-header";
+        wHeader.innerHTML = `
+      <div class="week-title-wrap">
+        <span class="chevron">&#9660;</span>
+        <span class="week-title">Week ${mod.week}: ${highlightText(mod.topic)}</span>
+        ${status === "current" ? `<span class="current-badge">Current Week</span>` : ""}
+      </div>
+      <span class="week-dates">${highlightText(mod.dates)}</span>
+    `;
+        wHeader.onclick = () => {
+          if (state.collapsedWeeks.has(mod.week)) state.collapsedWeeks.delete(mod.week);
+          else state.collapsedWeeks.add(mod.week);
+          wCard.classList.toggle("collapsed");
+        };
+
+        const alaGrid = document.createElement("div");
+        alaGrid.className = `ala-grid ${state.applyOnly ? "apply-only" : ""}`;
+        alaGrid.innerHTML = `
+      <div class="ala-box aim">
+        <span class="ala-label">Aim (Objectives)</span>
+        <ul>${mod.aim.map(a => `<li>${highlightText(a)}</li>`).join("")}</ul>
+      </div>
+      <div class="ala-box learn">
+        <span class="ala-label">Learn (Activities)</span>
+        <ul>${mod.learn.map(l => `<li>${highlightText(l)}</li>`).join("")}</ul>
+      </div>
+      <div class="ala-box apply">
+        <span class="ala-label">Apply (Graded Items)</span>
+        <ul>${mod.apply.map(ap => `<li>${highlightText(ap)}</li>`).join("")}</ul>
+      </div>
+    `;
+
+        wCard.appendChild(wHeader);
+        wCard.appendChild(alaGrid);
+        wrapper.appendChild(wCard);
+      });
+
+      return wrapper;
+    }
+
+    // ============================================================================
+    // SEARCH HANDLERS
+    // ============================================================================
+    const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+
+    searchInput.addEventListener("input", e => {
+      state.searchQuery = e.target.value;
+      clearSearchBtn.style.display = state.searchQuery ? "block" : "none";
+      renderAll();
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      state.searchQuery = "";
+      searchInput.value = "";
+      clearSearchBtn.style.display = "none";
+      renderAll();
+    });
+
+    // ============================================================================
+    // FULL DOCUMENT PREVIEW MODAL (PRINT / PDF / .DOCX)
+    // ============================================================================
+    const previewModal = document.getElementById("previewModal");
+    const docPreviewPaper = document.getElementById("docPreviewPaper");
+
+    function buildDocumentPreviewHtml() {
+      let html = `
+    <h1 class="doc-title">${escapeHtml(state.coreData.courseId)}: ${escapeHtml(state.coreData.courseTitle)}</h1>
+    <div class="doc-subtitle">${escapeHtml(state.globalData.meta.institution)} | ${escapeHtml(state.termData.term)} | Last Updated: ${escapeHtml(state.termData.lastUpdated)}</div>
+  `;
+
+      (state.coreData.tabOrder || []).forEach(tab => {
+        html += `<h2 class="doc-h1">${escapeHtml(tab.label.toUpperCase())}</h2>`;
+        const tabBlocks = state.mergedBlocks.filter(b => b.tab === tab.id);
+
+        tabBlocks.forEach(block => {
+          html += `<h3 class="doc-h2">${escapeHtml(block.title)}</h3>`;
+          if (block.type === "key_values") {
+            block.fields.forEach(f => {
+              html += `<p style="margin:0.2rem 0;"><strong>${escapeHtml(f.label)}:</strong> ${escapeHtml(f.value)}</p>`;
+            });
+          } else if (block.type === "paragraphs") {
+            (block.paragraphs || []).forEach(p => { html += `<p>${escapeHtml(p)}</p>`; });
+          } else if (block.type === "bullets") {
+            html += `<ul>` + (block.items || []).map(i => `<li>${escapeHtml(i)}</li>`).join("") + `</ul>`;
+          } else if (block.type === "numbered") {
+            if (block.intro) html += `<p>${escapeHtml(block.intro)}</p>`;
+            html += `<ol>` + (block.items || []).map(i => `<li>${escapeHtml(i)}</li>`).join("") + `</ol>`;
+          } else if (block.type === "mixed") {
+            (block.paragraphs || []).forEach(p => { html += `<p>${escapeHtml(p)}</p>`; });
+            if (block.items && block.items.length) {
+              html += `<ul>` + block.items.map(i => `<li>${escapeHtml(i)}</li>`).join("") + `</ul>`;
+            }
+          } else if (block.type === "definitions") {
+            (block.definitions || []).forEach(d => {
+              html += `<p><strong>${escapeHtml(d.term)}:</strong> ${escapeHtml(d.desc)}</p>`;
+            });
+          } else if (block.type === "table") {
+            const ths = (block.headers || []).map(h => `<th>${escapeHtml(h)}</th>`).join("");
+            const trs = (block.rows || []).map(r => `<tr>` + r.map(c => `<td>${escapeHtml(c)}</td>`).join("") + `</tr>`).join("");
+            html += `<table><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>`;
+          } else if (block.type === "project_outline") {
+            (block.paragraphs || []).forEach(p => { html += `<p>${escapeHtml(p)}</p>`; });
+            (block.outline || []).forEach(line => {
+              const spaces = line.search(/\S/);
+              const pad = spaces >= 4 ? "3rem" : spaces >= 2 ? "1.5rem" : "0.5rem";
+              const weight = spaces === 0 ? "700" : "400";
+              html += `<div style="padding-left:${pad}; font-weight:${weight}; margin:0.15rem 0;">${escapeHtml(line.trim())}</div>`;
+            });
+          }
+        });
+
+        if (tab.id === "schedule") {
+          html += `<h3 class="doc-h2">Weekly Course Schedule</h3>`;
+          html += `<table><thead><tr><th>Week &amp; Dates</th><th>Topic</th><th>Aim (Objectives)</th><th>Learn (Activities)</th><th>Apply (Graded)</th></tr></thead><tbody>`;
+          state.mergedModules.forEach(m => {
+            html += `<tr>
+          <td><strong>Week ${m.week}</strong><br>${escapeHtml(m.dates)}</td>
+          <td>${escapeHtml(m.topic)}</td>
+          <td><ul style="margin:0; padding-left:1.1rem;">${m.aim.map(a => `<li>${escapeHtml(a)}</li>`).join("")}</ul></td>
+          <td><ul style="margin:0; padding-left:1.1rem;">${m.learn.map(l => `<li>${escapeHtml(l)}</li>`).join("")}</ul></td>
+          <td><ul style="margin:0; padding-left:1.1rem;">${m.apply.map(ap => `<li>${escapeHtml(ap)}</li>`).join("")}</ul></td>
+        </tr>`;
+          });
+          html += `</tbody></table>`;
+        }
+      });
+
+      return html;
+    }
+
+    document.getElementById("openPreviewBtn").addEventListener("click", () => {
+      docPreviewPaper.innerHTML = buildDocumentPreviewHtml();
+      previewModal.classList.add("open");
+    });
+
+    document.getElementById("closePreviewBtn").addEventListener("click", () => {
+      previewModal.classList.remove("open");
+    });
+
+    previewModal.addEventListener("click", e => {
+      if (e.target === previewModal) previewModal.classList.remove("open");
+    });
+
+    document.getElementById("printPdfBtn").addEventListener("click", () => {
+      window.print();
+    });
+
+    // ============================================================================
+    // CLIENT-SIDE .DOCX EXPORT (Inside Preview Modal, Styled to School Template)
+    // ============================================================================
+    document.getElementById("downloadDocxBtn").addEventListener("click", async () => {
+      if (!window.docx) {
+        alert("The docx library is still loading or offline. Please check your internet connection and try again.");
+        return;
+      }
+
+      const { Document, Packer, Paragraph, TextRun, HeadingLevel, Table, TableRow, TableCell, WidthType } = window.docx;
+      const children = [];
+
+      children.push(
+        new Paragraph({
+          text: `${state.coreData.courseId}: ${state.coreData.courseTitle}`,
+          heading: HeadingLevel.TITLE
+        }),
+        new Paragraph({
+          children: [
+            new TextRun({
+              text: `${state.globalData.meta.institution} | ${state.termData.term} | Last Updated: ${state.termData.lastUpdated}`,
+              italics: true,
+              color: "555555"
+            })
+          ],
+          spacing: { after: 300 }
+        })
+      );
+
+      (state.coreData.tabOrder || []).forEach(tab => {
+        children.push(
+          new Paragraph({
+            text: tab.label.toUpperCase(),
+            heading: HeadingLevel.HEADING_1
+          })
+        );
+
+        const tabBlocks = state.mergedBlocks.filter(b => b.tab === tab.id);
+        tabBlocks.forEach(block => {
+          children.push(
+            new Paragraph({
+              text: block.title,
+              heading: HeadingLevel.HEADING_2
+            })
+          );
+
+          if (block.type === "key_values") {
+            block.fields.forEach(f => {
+              children.push(new Paragraph({
+                children: [
+                  new TextRun({ text: `${f.label}: `, bold: true }),
+                  new TextRun({ text: f.value })
+                ],
+                spacing: { after: 60 }
+              }));
+            });
+          } else if (block.type === "paragraphs") {
+            (block.paragraphs || []).forEach(p => {
+              children.push(new Paragraph({ text: p, spacing: { after: 100 } }));
+            });
+          } else if (block.type === "bullets" || block.type === "numbered") {
+            if (block.intro) children.push(new Paragraph({ text: block.intro, spacing: { after: 80 } }));
+            (block.items || []).forEach((item, idx) => {
+              const prefix = block.type === "numbered" ? `${idx + 1}. ` : "• ";
+              children.push(new Paragraph({ text: prefix + item, indent: { left: 360 }, spacing: { after: 60 } }));
+            });
+          } else if (block.type === "mixed") {
+            (block.paragraphs || []).forEach(p => children.push(new Paragraph({ text: p, spacing: { after: 100 } })));
+            (block.items || []).forEach(item => children.push(new Paragraph({ text: "• " + item, indent: { left: 360 }, spacing: { after: 60 } })));
+          } else if (block.type === "definitions") {
+            (block.definitions || []).forEach(d => {
+              children.push(new Paragraph({
+                children: [
+                  new TextRun({ text: `${d.term}: `, bold: true }),
+                  new TextRun({ text: d.desc })
+                ],
+                spacing: { after: 80 }
+              }));
+            });
+          } else if (block.type === "table") {
+            const tableRows = [
+              new TableRow({
+                children: block.headers.map(h => new TableCell({
+                  children: [new Paragraph({ children: [new TextRun({ text: h, bold: true })] })]
+                }))
+              }),
+              ...block.rows.map(r => new TableRow({
+                children: r.map(cell => new TableCell({ children: [new Paragraph({ text: cell })] }))
+              }))
+            ];
+            children.push(new Table({ rows: tableRows, width: { size: 100, type: WidthType.PERCENTAGE } }));
+          } else if (block.type === "project_outline") {
+            (block.paragraphs || []).forEach(p => children.push(new Paragraph({ text: p, spacing: { after: 100 } })));
+            (block.outline || []).forEach(line => {
+              const spaces = line.search(/\S/);
+              const indentTwips = spaces >= 4 ? 1080 : spaces >= 2 ? 720 : 360;
+              children.push(new Paragraph({
+                children: [new TextRun({ text: line.trim(), bold: spaces === 0 })],
+                indent: { left: indentTwips },
+                spacing: { after: 40 }
+              }));
+            });
+          }
+        });
+
+        if (tab.id === "schedule") {
+          const headerRow = new TableRow({
+            children: ["Week & Dates", "Topic", "Aim (Objectives)", "Learn (Activities)", "Apply (Graded)"].map(h =>
+              new TableCell({ children: [new Paragraph({ children: [new TextRun({ text: h, bold: true })] })] })
+            )
+          });
+
+          const weekRows = state.mergedModules.map(m => new TableRow({
+            children: [
+              new TableCell({ children: [new Paragraph({ children: [new TextRun({ text: `Week ${m.week}`, bold: true })] }), new Paragraph({ text: m.dates })] }),
+              new TableCell({ children: [new Paragraph({ text: m.topic })] }),
+              new TableCell({ children: m.aim.map(a => new Paragraph({ text: "• " + a })) }),
+              new TableCell({ children: m.learn.map(l => new Paragraph({ text: "• " + l })) }),
+              new TableCell({ children: m.apply.map(ap => new Paragraph({ text: "• " + ap })) })
+            ]
+          }));
+
+          children.push(
+            new Paragraph({ text: "Weekly Course Schedule", heading: HeadingLevel.HEADING_2 }),
+            new Table({ rows: [headerRow, ...weekRows], width: { size: 100, type: WidthType.PERCENTAGE } })
+          );
+        }
+      });
+
+      const doc = new Document({
+        styles: {
+          default: {
+            document: {
+              run: {
+                font: "Times New Roman",
+                size: 22,
+                color: "1F2937"
+              }
+            }
+          },
+          paragraphStyles: [
+            {
+              id: "Title",
+              name: "Title",
+              basedOn: "Normal",
+              next: "Normal",
+              run: {
+                font: "Times New Roman",
+                size: 40,
+                bold: true,
+                color: "B83227"
+              },
+              paragraph: {
+                spacing: { after: 120 }
+              }
+            },
+            {
+              id: "Heading1",
+              name: "Heading 1",
+              basedOn: "Normal",
+              next: "Normal",
+              run: {
+                font: "Times New Roman",
+                size: 32,
+                bold: true,
+                color: "B83227"
+              },
+              paragraph: {
+                spacing: { before: 260, after: 120 }
+              }
+            },
+            {
+              id: "Heading2",
+              name: "Heading 2",
+              basedOn: "Normal",
+              next: "Normal",
+              run: {
+                font: "Times New Roman",
+                size: 26,
+                bold: true,
+                color: "B83227"
+              },
+              paragraph: {
+                spacing: { before: 180, after: 80 }
+              }
+            }
+          ]
+        },
+        sections: [{ children }]
+      });
+
+      const blob = await Packer.toBlob(doc);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${state.coreData.courseId.replace(/\s+/g, "_")}_${state.termData.term.replace(/\s+/g, "_")}_Syllabus.docx`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // ============================================================================
+    // HIDDEN BIDIRECTIONAL MARKDOWN <-> SPLIT-JSON CONVERTER (?edit=1)
+    // ============================================================================
+    function jsonToMarkdown() {
+      let md = `---\ncourseId: ${state.coreData.courseId}\ncourseTitle: ${state.coreData.courseTitle}\nterm: ${state.termData.term}\nlastUpdated: ${state.termData.lastUpdated}\n---\n\n`;
+
+      (state.coreData.tabOrder || []).forEach(tab => {
+        md += `# ${tab.label} {tab:${tab.id}}\n\n`;
+        const tabBlocks = state.mergedBlocks.filter(b => b.tab === tab.id);
+
+        tabBlocks.forEach(b => {
+          md += `## ${b.title} [${b.source}] {id:${b.id}, order:${b.order}, type:${b.type}}\n`;
+          if (b.type === "key_values") {
+            b.fields.forEach(f => { md += `- **${f.label}:** ${f.value}\n`; });
+          } else if (b.type === "paragraphs") {
+            b.paragraphs.forEach(p => { md += `${p}\n\n`; });
+          } else if (b.type === "bullets") {
+            b.items.forEach(i => { md += `- ${i}\n`; });
+          } else if (b.type === "numbered") {
+            if (b.intro) md += `${b.intro}\n`;
+            b.items.forEach((i, idx) => { md += `${idx + 1}. ${i}\n`; });
+          } else if (b.type === "mixed") {
+            (b.paragraphs || []).forEach(p => { md += `${p}\n\n`; });
+            (b.items || []).forEach(i => { md += `- ${i}\n`; });
+          } else if (b.type === "definitions") {
+            b.definitions.forEach(d => { md += `- **${d.term}:** ${d.desc}\n`; });
+          } else if (b.type === "table") {
+            md += `| ${b.headers.join(" | ")} |\n| ${b.headers.map(() => "---").join(" | ")} |\n`;
+            b.rows.forEach(r => { md += `| ${r.join(" | ")} |\n`; });
+          } else if (b.type === "project_outline") {
+            (b.paragraphs || []).forEach(p => { md += `${p}\n\n`; });
+            md += `\`\`\`outline\n${(b.outline || []).join("\n")}\n\`\`\`\n`;
+          }
+          md += `\n`;
+        });
+
+        if (tab.id === "schedule") {
+          md += `## Weekly Modules (Aim - Learn - Apply)\n\n`;
+          state.mergedModules.forEach(m => {
+            const isoRange = (m.startDate && m.endDate) ? ` | ${m.startDate}..${m.endDate}` : "";
+            md += `### Week ${m.week} | ${m.topic} | ${m.dates}${isoRange}\n`;
+            md += `#### Aim [core]\n${m.aim.map(a => `- ${a}`).join("\n")}\n`;
+            md += `#### Learn [core]\n${m.learn.map(l => `- ${l}`).join("\n")}\n`;
+            md += `#### Apply [term]\n${m.apply.map(ap => `- ${ap}`).join("\n")}\n\n`;
+          });
+        }
+      });
+
+      return md.trim();
+    }
+
+    function markdownToSplitJson(mdText) {
+      const lines = mdText.split(/\r?\n/);
+      const newGlobalBlocks = [];
+      const newCoreBlocks = [];
+      const newTermBlocks = [];
+      const newModulesCore = [];
+      const newModulesTerm = [];
+
+      let i = 0;
+      if (lines[0] && lines[0].trim() === "---") {
+        i = 1;
+        while (i < lines.length && lines[i].trim() !== "---") {
+          const idx = lines[i].indexOf(":");
+          if (idx > -1) {
+            const k = lines[i].slice(0, idx).trim();
+            const v = lines[i].slice(idx + 1).trim();
+            if (k === "courseId") state.coreData.courseId = v;
+            if (k === "courseTitle") state.coreData.courseTitle = v;
+            if (k === "term") state.termData.term = v;
+            if (k === "lastUpdated") state.termData.lastUpdated = v;
+          }
+          i++;
+        }
+        i++;
+      }
+
+      let currentTab = "info";
+      let currentBlock = null;
+      let currentWeek = null;
+      let currentAla = null;
+      let inOutlineFence = false;
+
+      function flushBlock() {
+        if (!currentBlock) return;
+        if (currentBlock.source === "global") newGlobalBlocks.push(currentBlock);
+        else if (currentBlock.source === "core") newCoreBlocks.push(currentBlock);
+        else newTermBlocks.push(currentBlock);
+        currentBlock = null;
+      }
+
+      function flushWeek() {
+        if (!currentWeek) return;
+        newModulesCore.push({
+          week: currentWeek.week,
+          topic: currentWeek.topic,
+          aim: currentWeek.aim,
+          learn: currentWeek.learn
+        });
+        const termMod = {
+          week: currentWeek.week,
+          dates: currentWeek.dates,
+          apply: currentWeek.apply
+        };
+        if (currentWeek.startDate) termMod.startDate = currentWeek.startDate;
+        if (currentWeek.endDate) termMod.endDate = currentWeek.endDate;
+        newModulesTerm.push(termMod);
+        currentWeek = null;
+        currentAla = null;
+      }
+
+      for (; i < lines.length; i++) {
+        const line = lines[i];
+
+        if (line.trim() === "```outline") { inOutlineFence = true; continue; }
+        if (line.trim() === "```" && inOutlineFence) { inOutlineFence = false; continue; }
+        if (inOutlineFence && currentBlock) {
+          currentBlock.outline = currentBlock.outline || [];
+          currentBlock.outline.push(line);
+          continue;
+        }
+
+        const tabMatch = line.match(/^#\s+(.+?)\s+\{tab:([a-z0-9_-]+)\}/i);
+        if (tabMatch) {
+          flushBlock();
+          flushWeek();
+          currentTab = tabMatch[2];
+          continue;
+        }
+
+        // ### Week X | Topic | Dates | YYYY-MM-DD..YYYY-MM-DD (optional)
+        const weekMatch = line.match(/^###\s+Week\s+(\d+)\s*\|\s*(.+?)\s*\|\s*([^|]+)(?:\|\s*(\d{4}-\d{2}-\d{2})\.\.(\d{4}-\d{2}-\d{2}))?$/i);
+        if (weekMatch) {
+          flushBlock();
+          flushWeek();
+          currentWeek = {
+            week: parseInt(weekMatch[1], 10),
+            topic: weekMatch[2].trim(),
+            dates: weekMatch[3].trim(),
+            startDate: weekMatch[4] ? weekMatch[4].trim() : "",
+            endDate: weekMatch[5] ? weekMatch[5].trim() : "",
+            aim: [],
+            learn: [],
+            apply: []
+          };
+          continue;
+        }
+
+        const alaMatch = line.match(/^####\s+(Aim|Learn|Apply)/i);
+        if (alaMatch && currentWeek) {
+          currentAla = alaMatch[1].toLowerCase();
+          continue;
+        }
+
+        const blockMatch = line.match(/^##\s+(.+?)\s+\[(global|core|term)\]\s+\{(.+?)\}/i);
+        if (blockMatch) {
+          flushBlock();
+          flushWeek();
+          const meta = {};
+          blockMatch[3].split(",").forEach(pair => {
+            const [k, v] = pair.split(":").map(s => s.trim());
+            meta[k] = v;
+          });
+          currentBlock = {
+            id: meta.id || `block_${Date.now()}`,
+            tab: currentTab,
+            order: parseInt(meta.order || "50", 10),
+            source: blockMatch[2].toLowerCase(),
+            title: blockMatch[1].trim(),
+            type: meta.type || "paragraphs"
+          };
+          if (currentBlock.type === "key_values") currentBlock.fields = [];
+          if (currentBlock.type === "paragraphs" || currentBlock.type === "mixed" || currentBlock.type === "project_outline") currentBlock.paragraphs = [];
+          if (currentBlock.type === "bullets" || currentBlock.type === "numbered" || currentBlock.type === "mixed") currentBlock.items = [];
+          if (currentBlock.type === "definitions") currentBlock.definitions = [];
+          if (currentBlock.type === "table") { currentBlock.headers = []; currentBlock.rows = []; }
+          continue;
+        }
+
+        if (line.startsWith("## Weekly Modules")) {
+          flushBlock();
+          continue;
+        }
+
+        const trimmed = line.trim();
+        if (!trimmed) continue;
+
+        if (currentWeek && currentAla && trimmed.startsWith("- ")) {
+          currentWeek[currentAla].push(trimmed.slice(2).trim());
+          continue;
+        }
+
+        if (currentBlock) {
+          if (currentBlock.type === "key_values" && trimmed.startsWith("- **")) {
+            const kv = trimmed.match(/^-\s+\*\*(.+?):\*\*\s*(.*)$/);
+            if (kv) currentBlock.fields.push({ label: kv[1], value: kv[2] });
+          } else if (currentBlock.type === "definitions" && trimmed.startsWith("- **")) {
+            const df = trimmed.match(/^-\s+\*\*(.+?):\*\*\s*(.*)$/);
+            if (df) currentBlock.definitions.push({ term: df[1], desc: df[2] });
+          } else if (currentBlock.type === "bullets" && trimmed.startsWith("- ")) {
+            currentBlock.items.push(trimmed.slice(2).trim());
+          } else if (currentBlock.type === "numbered") {
+            const num = trimmed.match(/^\d+\.\s+(.*)$/);
+            if (num) currentBlock.items.push(num[1]);
+            else currentBlock.intro = trimmed;
+          } else if (currentBlock.type === "mixed") {
+            if (trimmed.startsWith("- ")) currentBlock.items.push(trimmed.slice(2).trim());
+            else currentBlock.paragraphs.push(trimmed);
+          } else if (currentBlock.type === "table" && trimmed.startsWith("|")) {
+            if (trimmed.includes("---")) continue;
+            const cells = trimmed.split("|").slice(1, -1).map(c => c.trim());
+            if (!currentBlock.headers.length) currentBlock.headers = cells;
+            else currentBlock.rows.push(cells);
+          } else if (currentBlock.type === "paragraphs" || currentBlock.type === "project_outline") {
+            currentBlock.paragraphs.push(trimmed);
+          }
+        }
+      }
+
+      flushBlock();
+      flushWeek();
+
+      state.globalData.blocks = newGlobalBlocks;
+      state.coreData.blocks = newCoreBlocks;
+      state.termData.blocks = newTermBlocks;
+      if (newModulesCore.length) state.coreData.modulesCore = newModulesCore;
+      if (newModulesTerm.length) state.termData.modulesTerm = newModulesTerm;
+    }
+
+    const editorPanel = document.getElementById("editorPanel");
+    const mdEditor = document.getElementById("mdEditor");
+
+    function openMarkdownEditor() {
+      mdEditor.value = jsonToMarkdown();
+      editorPanel.classList.add("open");
+    }
+
+    document.getElementById("closeEditorBtn").addEventListener("click", () => {
+      editorPanel.classList.remove("open");
+    });
+
+    document.getElementById("applyMdBtn").addEventListener("click", () => {
+      markdownToSplitJson(mdEditor.value);
+      mergeSyllabusData();
+      renderAll();
+    });
+
+    function downloadTextFile(filename, content, mime = "application/json") {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      markdownToSplitJson(mdEditor.value);
+      const slug = state.coreData.courseId.toLowerCase().replace(/\s+/g, "");
+      downloadTextFile("global.json", JSON.stringify(state.globalData, null, 2));
+      setTimeout(() => downloadTextFile(`${slug}_core.json`, JSON.stringify(state.coreData, null, 2)), 200);
+      setTimeout(() => downloadTextFile(`${slug}_term.json`, JSON.stringify(state.termData, null, 2)), 400);
+    });
+
+    document.getElementById("downloadMdBtn").addEventListener("click", () => {
+      const slug = state.coreData.courseId.toLowerCase().replace(/\s+/g, "");
+      downloadTextFile(`${slug}_syllabus.md`, mdEditor.value, "text/markdown");
+    });
+    document.getElementById("downloadMdBtn").addEventListener("click", () => {
+      const slug = state.coreData.courseId.toLowerCase().replace(/\s+/g, "");
+      downloadTextFile(`${slug}_syllabus.md`, mdEditor.value, "text/markdown");
+    });
+
+    // PASTE THIS BLOCK RIGHT ABOVE init();
+    document.addEventListener("keydown", (e) => {
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "e") {
+        e.preventDefault();
+        if (editorPanel.classList.contains("open")) {
+          editorPanel.classList.remove("open");
+        } else {
+          openMarkdownEditor();
+        }
+      }
+    });
+
+    init();
+  </script>
+</body>
+
+</html>
+init();
+</script>
+</body>
+
+</html>

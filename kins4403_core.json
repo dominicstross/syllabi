@@ -1,0 +1,205 @@
+{
+  "courseId": "KINS 4503",
+  "courseTitle": "Design/Content of Personal Fitness and Weight Training",
+  "tabOrder": [
+    { "id": "info", "label": "1. Course Info" },
+    { "id": "policies", "label": "2. SEU Policies" },
+    { "id": "schedule", "label": "3. Course Schedule" },
+    { "id": "assessments", "label": "4. Assessments" }
+  ],
+  "blocks": [
+    {
+      "id": "course_description",
+      "tab": "info",
+      "order": 20,
+      "source": "core",
+      "title": "Course Description",
+      "type": "paragraphs",
+      "paragraphs": [
+        "In this course students will obtain detailed knowledge of the essentials of exercise science in order to design appropriate, effective, and safe long-term exercise programs.",
+        "This course provides each student with the opportunity to design a fitness program for a specific sport or training goal. At the end of the semester, the student will have a personal fitness manual for their specific sport or training goal that they created through personal research."
+      ]
+    },
+    {
+      "id": "course_materials",
+      "tab": "info",
+      "order": 40,
+      "source": "core",
+      "title": "Course Materials",
+      "type": "mixed",
+      "paragraphs": [
+        "Required Text: Haff, G., & Triplett, N.T. (2016). Essentials of strength training and conditioning (4th Ed.). Champaign, IL: Human Kinetics.",
+        "Required and optional textbooks are accessed and ordered through SEU's bookstore.",
+        "Disclaimer: The resources utilized in this course provide information, thoughts and insights that should encourage critical thinking on the part of the student. Please note as well that as an Assembly of God institution, Southeastern University does not necessarily endorse specific personal, religious, philosophical, or political positions found in these resources."
+      ],
+      "items": [
+        "Recommended: Note-taking tools",
+        "Recommended: A personal computer with Zotero reference management software installed"
+      ]
+    },
+    {
+      "id": "learning_outcomes",
+      "tab": "info",
+      "order": 60,
+      "source": "core",
+      "title": "Intended Learning Outcomes",
+      "type": "numbered",
+      "intro": "As a result of reading, study, and assessments in this course, the student should be able to:",
+      "items": [
+        "Analyze the biomechanical, bioenergetic, and physiological demands of specific sports and athletic populations.",
+        "Design evidence-based resistance, plyometric, speed/agility, and aerobic endurance training prescriptions.",
+        "Apply principles of progressive overload, specificity, and periodization across macrocycles, mesocycles, and microcycles.",
+        "Evaluate exercise technique, testing protocols, and program variables using NSCA CSCS standards.",
+        "Synthesize peer-reviewed exercise science literature into a comprehensive, APA-formatted sport training manual."
+      ]
+    },
+    {
+      "id": "program_design_project",
+      "tab": "assessments",
+      "order": 20,
+      "source": "core",
+      "title": "Program Design Project (100 Points)",
+      "type": "project_outline",
+      "paragraphs": [
+        "This project will be an exercise prescription of the student's design, using information learned throughout the course. All class activities will prepare the student for this project.",
+        "The grading of this assignment will include a review of each component of the assignment: summary, evaluation, and quality of writing. The paper should be at least 12 pages in APA format, double-spaced, 12 pt. Times New Roman font, and normal margins. The paper will have a cover page and reference page with at least 15 works cited.",
+        "The final project will be submitted via MyFire by the assignment deadline."
+      ],
+      "outline": [
+        "I. Demands of your sport",
+        "  a. Briefly highlight the different types of activities of your sport",
+        "    i. Sprinting",
+        "    ii. Continuous running",
+        "    iii. Jumping",
+        "    iv. Kicking",
+        "    v. Twisting",
+        "    vi. Etc.",
+        "  b. Explain the physical demands of your chosen sport",
+        "    i. Energy system demands",
+        "    ii. Muscular strength demands",
+        "    iii. Muscular power demands",
+        "    iv. Muscular hypertrophy demands",
+        "    v. Muscular endurance demands",
+        "    vi. Speed and agility demands",
+        "    vii. Aerobic endurance demands",
+        "II. Resistance Training",
+        "  a. Describe resistance training.",
+        "  b. Describe the benefits of resistance training for your sport.",
+        "  c. Describe the importance of hypertrophy, muscular strength, power, and endurance for your sport.",
+        "  d. List all the exercises you will use to strengthen the major muscles of the body.",
+        "  e. List the appropriate amount of resistance to be used for each exercise.",
+        "  f. Sets and Reps scheme to develop each (hypertrophy, strength, power, endurance) that is important.",
+        "  g. Will you use the same sets and reps scheme year-round or will you periodize each of the important components?",
+        "  h. Discuss how you plan to utilize the concept of progressive resistance training. When will you make the changes? What will you change? Why is this important?",
+        "III. Plyometric Training",
+        "  a. Describe plyometrics.",
+        "  b. Describe the benefits of plyometrics for your sport.",
+        "  c. Does your sport require both upper- and lower-body plyometrics?",
+        "  d. What is the frequency of plyometric training for your sport?",
+        "  e. What is the volume of plyometric training for your sport?",
+        "  f. List all the exercises you will use to develop the stretch-reflex.",
+        "  g. List the number of sets of repetitions for each exercise.",
+        "  h. Discuss how you plan to utilize the concept of progressive resistance training. When will you make the changes? What will you change? Why is this important?",
+        "IV. Speed and Agility Training",
+        "  a. Describe speed and agility.",
+        "  b. Describe the benefits of speed and agility for your sport.",
+        "  c. List the exercises you will use to develop speed and agility.",
+        "  d. List the number of sets of repetitions for each exercise.",
+        "  e. Discuss how you plan to utilize the concept of progressive resistance training. When will you make the changes? What will you change? Why is this important?",
+        "V. Aerobic Endurance Training",
+        "  a. Describe aerobic endurance training.",
+        "  b. Describe the benefits of aerobic training for your sport.",
+        "  c. What type of training will you use? (Long slow distance, Intervals, Pace/Tempo, Fartlek, etc.)",
+        "  d. How often will the sessions be and why?",
+        "  e. How long will each session be and why?",
+        "  f. List your target heart rate and how you plan to incorporate cardiovascular conditioning as part of your program.",
+        "VI. Conclusion"
+      ]
+    }
+  ],
+  "modulesCore": [
+    {
+      "week": 1,
+      "topic": "Course Orientation & Research Groups",
+      "aim": [
+        "Discuss the course syllabus and semester expectations",
+        "Introduce instructor and students",
+        "Establish research groups"
+      ],
+      "learn": [
+        "Read: Course Syllabus",
+        "Purchase: Required course textbooks and materials"
+      ]
+    },
+    {
+      "week": 2,
+      "topic": "Goals and Planning: Structure & Function of Body Systems",
+      "aim": [
+        "Describe both the macrostructure and microstructure of muscle and bone",
+        "Describe the sliding-filament theory of muscular contraction",
+        "Describe the specific morphological and physiological characteristics of different muscle fiber types and predict their relative involvement in different sport events",
+        "Describe the anatomical and physiological characteristics of the cardiovascular and respiratory system"
+      ],
+      "learn": [
+        "Read: Chapter 1 & Chapter 2 Biomechanics of Resistance Exercises"
+      ]
+    },
+    {
+      "week": 3,
+      "topic": "Goals and Planning: Biomechanics & Bioenergetics",
+      "aim": [
+        "Identify the major components of skeletal musculature and differentiate the various types of levers of the musculoskeletal system",
+        "Identify primary anatomical movements during sport activities and exercises, and calculate linear and rotational work and power",
+        "Describe the factors contributing to human strength and power",
+        "Evaluate resistive force and power patterns of exercise devices",
+        "Identify factors of importance for joint biomechanics with exercise"
+      ],
+      "learn": [
+        "Read: Chapter 3 Bioenergetics of Exercise and Training"
+      ]
+    },
+    {
+      "week": 8,
+      "topic": "Spring Break",
+      "aim": [
+        "No formal class meetings — Spring Break"
+      ],
+      "learn": [
+        "Spring Break (No new readings)"
+      ]
+    },
+    {
+      "week": 9,
+      "topic": "Program Design for Resistance Training",
+      "aim": [
+        "Apply needs analysis, exercise selection, training frequency, exercise order, training load, volume, and rest periods to resistance training programs"
+      ],
+      "learn": [
+        "Read: Chapter 17 Program Design for Resistance Training"
+      ]
+    },
+    {
+      "week": 15,
+      "topic": "Aerobic Endurance Program Design & Periodization",
+      "aim": [
+        "Discuss the factors related to aerobic endurance performance and select appropriate training modes",
+        "Set aerobic endurance training frequency, duration, and intensity based on training status, sport season, and recovery requirements",
+        "Describe the various types of aerobic endurance programs and apply program design variables based on the sport season",
+        "Address cross-training, detraining, tapering, supplemental resistance training, and altitude when designing an aerobic endurance training program"
+      ],
+      "learn": [
+        "Read: Chapter 20 & Chapter 21 Periodization"
+      ]
+    },
+    {
+      "week": 16,
+      "topic": "Finals Week",
+      "aim": [
+        "Demonstrate comprehensive mastery of strength and conditioning principles"
+      ],
+      "learn": [
+        "Study for Final Exam and CSCS Test 5"
+      ]
+    }
+  ]
+}

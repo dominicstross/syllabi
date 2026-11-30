@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Department of Kinesiology — Course Syllabi &amp; Learning Modules</title>
+    <script>
+        // If ?course=... is passed directly to index.html, forward immediately to viewer.html
+        if (window.location.search.includes("course=")) {
+            window.location.replace("viewer.html" + window.location.search);
+        }
+    </script>
+    <style>
+        :root {
+            --primary: #1e3a5f;
+            --primary-light: #2c5282;
+            --accent: #b83227;
+            --bg: #f4f6f9;
+            --card: #ffffff;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --border: #d1d5db;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.55;
+        }
+
+        header {
+            background: var(--primary);
+            color: #fff;
+            padding: 1.65rem 1.5rem;
+            border-bottom: 4px solid var(--accent);
+        }
+
+        .header-inner {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .dept-badge {
+            display: inline-block;
+            background: var(--accent);
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.78rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 0.45rem;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 1.65rem;
+            font-weight: 700;
+        }
+
+        .sub-meta {
+            font-size: 0.95rem;
+            color: #cbd5e1;
+            margin-top: 0.25rem;
+        }
+
+        main {
+            max-width: 960px;
+            margin: 1.75rem auto 3rem;
+            padding: 0 1.5rem;
+        }
+
+        .controls-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1.15rem;
+        }
+
+        .search-input {
+            padding: 0.55rem 0.9rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.92rem;
+            width: 280px;
+            background: #fff;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(30, 58, 95, 0.15);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 0.45rem;
+        }
+
+        .btn-sm {
+            padding: 0.45rem 0.8rem;
+            font-size: 0.82rem;
+            font-weight: 600;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: #fff;
+            color: var(--text);
+            cursor: pointer;
+        }
+
+        .btn-sm:hover {
+            background: #f8fafc;
+        }
+
+        /* Accordion Cards */
+        .course-accordion {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 0.85rem;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            padding: 1.05rem 1.35rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+            background: #fff;
+            transition: background 0.15s;
+        }
+
+        .accordion-header:hover {
+            background: #f8fafc;
+        }
+
+        .accordion-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .chevron {
+            color: var(--accent);
+            font-size: 0.85rem;
+            transition: transform 0.2s ease;
+            display: inline-block;
+        }
+
+        .course-accordion.open .chevron {
+            transform: rotate(90deg);
+        }
+
+        .course-title {
+            font-weight: 700;
+            font-size: 1.06rem;
+            color: var(--primary);
+        }
+
+        .course-code-pill {
+            background: #eff6ff;
+            color: var(--primary);
+            border: 1px solid #bfdbfe;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.15rem 0.55rem;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+
+        .accordion-body {
+            display: none;
+            padding: 1.1rem 1.35rem 1.35rem;
+            border-top: 1px solid #e5e7eb;
+            background: #fafbfc;
+        }
+
+        .course-accordion.open .accordion-body {
+            display: block;
+        }
+
+        .course-summary {
+            margin: 0 0 1rem;
+            font-size: 0.94rem;
+            color: #374151;
+        }
+
+        .action-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.55rem 1.05rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.15s;
+        }
+
+        .action-syllabus {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .action-syllabus:hover {
+            background: var(--primary-light);
+        }
+
+        .action-olm {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .action-olm:hover {
+            background: #991b1b;
+        }
+
+        /* Advising & Office Hours Section */
+        #extraHubWidgets {
+            margin-top: 2.25rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid var(--border);
+        }
+
+        .hub-section-heading {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 0 0 0.95rem;
+        }
+
+        .hub-detail-list {
+            margin: 0.5rem 0 0.85rem;
+            padding-left: 1.25rem;
+            font-size: 0.93rem;
+            color: #374151;
+        }
+
+        .hub-detail-list li {
+            margin-bottom: 0.3rem;
+        }
+
+        .hub-meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 0.65rem 1rem;
+            margin-bottom: 0.85rem;
+            font-size: 0.92rem;
+        }
+
+        .hub-meta-item strong {
+            display: block;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        footer {
+            max-width: 960px;
+            margin: 0 auto 2rem;
+            padding: 0 1.5rem;
+            color: var(--muted);
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="header-inner">
+            <span class="dept-badge">Southeastern University &bull; Department of Kinesiology</span>
+            <h1>Course Syllabi &amp; Online Learning Modules</h1>
+            <div class="sub-meta">Professor Dominic Stross, MS, CSCS &mdash; Select a course below to open its
+                interactive syllabus or learning modules.</div>
+        </div>
+    </header>
+
+    <main>
+        <div class="controls-bar">
+            <input type="text" id="courseFilter" class="search-input"
+                placeholder="Filter courses (e.g., 4503, Exercise)..." />
+            <div class="btn-group">
+                <button class="btn-sm" id="expandAllBtn">Expand All</button>
+                <button class="btn-sm" id="collapseAllBtn">Collapse All</button>
+            </div>
+        </div>
+
+        <div id="courseAccordionList"></div>
+
+        <div id="extraHubWidgets"></div>
+    </main>
+
+    <footer>
+        <span>Southeastern University &mdash; College of Natural and Health Sciences</span>
+        <span>Department of Kinesiology</span>
+    </footer>
+
+    <script>
+        const FALLBACK_COURSES = [
+            { id: "kins2203", label: "KINS 2203 — Introduction to Kinesiology", summary: "Foundations of human movement, subdisciplines of kinesiology, and career pathways.", olmUrl: "" },
+            { id: "kins4013", label: "KINS 4013 — Kinesiology Practicum I", summary: "Supervised clinical and field observation experience alongside professional preparation.", olmUrl: "" },
+            { id: "kins4023", label: "KINS 4023 — Kinesiology Practicum II", summary: "Advanced applied field experience in strength and conditioning, rehabilitation, or fitness management.", olmUrl: "" },
+            { id: "kins4403", label: "KINS 4403 — Physiology of Exercise", summary: "Acute and chronic physiological responses to exercise.", olmUrl: "" },
+            { id: "kins4503", label: "KINS 4503 — Design/Content of Personal Fitness & Weight Training", summary: "Evidence-based resistance, plyometric, speed/agility, and aerobic program design.", olmUrl: "" },
+            { id: "kins5233", label: "KINS 5233 — Sport Science and Coaching", summary: "Graduate-level application of sport science and athlete monitoring.", olmUrl: "" },
+            { id: "kins5703", label: "KINS 5703 — Graduate Seminar / Research in Kinesiology", summary: "Research methodology and scholarly writing in kinesiology.", olmUrl: "" },
+            { id: "srmt3603", label: "SRMT 3603 — Sport Management & Ethics", summary: "Ethical decision-making and leadership across sport organizations.", olmUrl: "" }
+        ];
+
+        const FALLBACK_HUB_INFO = {
+            officeHours: {
+                title: "Instructor Office Hours & Contact Information",
+                badge: "Office Hours",
+                instructor: "Professor Dominic Stross, MS, CSCS — Chair & Associate Professor of Kinesiology",
+                location: "Department of Kinesiology Faculty Offices",
+                contact: "863-667-5276 | ddstross@seu.edu",
+                hours: [
+                    "Monday & Wednesday: 10:00 AM – 12:00 PM",
+                    "Tuesday & Thursday: 1:30 PM – 3:00 PM",
+                    "Friday: By Appointment"
+                ],
+                note: "Drop-ins are welcome during posted hours."
+            },
+            advisingInfo: {
+                title: "Kinesiology Academic Advising & Student Resources",
+                badge: "Advising",
+                intro: "Review your degree audit and 4-year roadmap prior to course registration.",
+                checklist: [
+                    "Review your JICS Degree Audit before your advising appointment.",
+                    "Draft your proposed next-semester schedule using your 8-Semester Roadmap."
+                ],
+                links: [
+                    { "label": "Kinesiology Advising Hub", "url": "https://sites.google.com/seu.edu/kinesiology" }
+                ]
+            }
+        };
+
+        let courses = [];
+        let hubInfo = null;
+
+        async function initHub() {
+            try {
+                const res = await fetch("courses.json");
+                if (!res.ok) throw new Error("Failed to fetch courses.json");
+                courses = await res.json();
+            } catch {
+                courses = FALLBACK_COURSES;
+            }
+
+            try {
+                const infoRes = await fetch("hub_info.json");
+                if (!infoRes.ok) throw new Error("Failed to fetch hub_info.json");
+                hubInfo = await infoRes.json();
+            } catch {
+                hubInfo = FALLBACK_HUB_INFO;
+            }
+
+            renderCourseList();
+            renderExtraWidgets();
+        }
+
+        function renderCourseList(filterText = "") {
+            const container = document.getElementById("courseAccordionList");
+            container.innerHTML = "";
+            const q = filterText.trim().toLowerCase();
+
+            const filtered = courses.filter(c =>
+                c.label.toLowerCase().includes(q) ||
+                (c.summary && c.summary.toLowerCase().includes(q))
+            );
+
+            filtered.forEach(course => {
+                const item = document.createElement("div");
+                item.className = "course-accordion";
+
+                const codePrefix = course.id.toUpperCase().replace(/([A-Z]+)(\d+)/, "$1 $2");
+                const olmButtonHtml = course.olmUrl
+                    ? `<a href="${course.olmUrl}" class="action-btn action-olm" target="_blank" rel="noopener">Open Online Learning Modules (OLMs) &rarr;</a>`
+                    : "";
+
+                item.innerHTML = `
+      <div class="accordion-header" role="button" tabindex="0" aria-expanded="false">
+        <div class="accordion-title-wrap">
+          <span class="chevron">&#9654;</span>
+          <span class="course-title">${course.label}</span>
+        </div>
+        <span class="course-code-pill">${codePrefix}</span>
+      </div>
+      <div class="accordion-body">
+        ${course.summary ? `<p class="course-summary">${course.summary}</p>` : ""}
+        <div class="action-links">
+          <a href="viewer.html?course=${encodeURIComponent(course.id)}" class="action-btn action-syllabus">View Course Syllabus</a>
+          ${olmButtonHtml}
+        </div>
+      </div>
+    `;
+
+                const header = item.querySelector(".accordion-header");
+                const toggle = () => {
+                    const isOpen = item.classList.toggle("open");
+                    header.setAttribute("aria-expanded", isOpen ? "true" : "false");
+                };
+                header.addEventListener("click", toggle);
+                header.addEventListener("keydown", e => {
+                    if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        toggle();
+                    }
+                });
+
+                container.appendChild(item);
+            });
+        }
+
+        function renderExtraWidgets() {
+            const container = document.getElementById("extraHubWidgets");
+            if (!container || !hubInfo) return;
+
+            const oh = hubInfo.officeHours;
+            const adv = hubInfo.advisingInfo;
+
+            container.innerHTML = `
+    <h2 class="hub-section-heading">Departmental Advising &amp; Office Hours</h2>
+
+    <div class="course-accordion" id="officeHoursCard">
+      <div class="accordion-header" role="button" tabindex="0" aria-expanded="false">
+        <div class="accordion-title-wrap">
+          <span class="chevron">&#9654;</span>
+          <span class="course-title">${oh.title}</span>
+        </div>
+        <span class="course-code-pill">${oh.badge}</span>
+      </div>
+      <div class="accordion-body">
+        <div class="hub-meta-grid">
+          <div class="hub-meta-item"><strong>Instructor</strong>${oh.instructor}</div>
+          <div class="hub-meta-item"><strong>Location</strong>${oh.location}</div>
+          <div class="hub-meta-item"><strong>Contact</strong>${oh.contact}</div>
+        </div>
+        <strong style="font-size:0.85rem; color:var(--primary); text-transform:uppercase;">Weekly Availability</strong>
+        <ul class="hub-detail-list">
+          ${(oh.hours || []).map(h => `<li>${h}</li>`).join("")}
+        </ul>
+        ${oh.note ? `<p class="course-summary" style="margin-bottom:0;"><em>${oh.note}</em></p>` : ""}
+      </div>
+    </div>
+
+    <div class="course-accordion" id="advisingInfoCard">
+      <div class="accordion-header" role="button" tabindex="0" aria-expanded="false">
+        <div class="accordion-title-wrap">
+          <span class="chevron">&#9654;</span>
+          <span class="course-title">${adv.title}</span>
+        </div>
+        <span class="course-code-pill">${adv.badge}</span>
+      </div>
+      <div class="accordion-body">
+        <p class="course-summary">${adv.intro}</p>
+        <strong style="font-size:0.85rem; color:var(--primary); text-transform:uppercase;">Pre-Advising Checklist</strong>
+        <ul class="hub-detail-list">
+          ${(adv.checklist || []).map(item => `<li>${item}</li>`).join("")}
+        </ul>
+        <div class="action-links">
+          ${(adv.links || []).map(l => `<a href="${l.url}" class="action-btn action-syllabus" target="_blank" rel="noopener">${l.label} &rarr;</a>`).join("")}
+        </div>
+      </div>
+    </div>
+  `;
+
+            container.querySelectorAll(".course-accordion").forEach(card => {
+                const header = card.querySelector(".accordion-header");
+                const toggle = () => {
+                    const isOpen = card.classList.toggle("open");
+                    header.setAttribute("aria-expanded", isOpen ? "true" : "false");
+                };
+                header.addEventListener("click", toggle);
+                header.addEventListener("keydown", e => {
+                    if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        toggle();
+                    }
+                });
+            });
+        }
+
+        document.getElementById("courseFilter").addEventListener("input", e => {
+            renderCourseList(e.target.value);
+        });
+
+        document.getElementById("expandAllBtn").addEventListener("click", () => {
+            document.querySelectorAll(".course-accordion").forEach(el => {
+                el.classList.add("open");
+                el.querySelector(".accordion-header").setAttribute("aria-expanded", "true");
+            });
+        });
+
+        document.getElementById("collapseAllBtn").addEventListener("click", () => {
+            document.querySelectorAll(".course-accordion").forEach(el => {
+                el.classList.remove("open");
+                el.querySelector(".accordion-header").setAttribute("aria-expanded", "false");
+            });
+        });
+
+        initHub();
+    </script>
+</body>
+
+</html>
