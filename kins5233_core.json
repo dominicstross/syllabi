@@ -1,11 +1,23 @@
 {
-  "courseId": "KINS 4503",
-  "courseTitle": "Design/Content of Personal Fitness and Weight Training",
+  "courseId": "KINS 5233",
+  "courseTitle": "Sport Science and Coaching",
   "tabOrder": [
-    { "id": "info", "label": "1. Course Info" },
-    { "id": "policies", "label": "2. SEU Policies" },
-    { "id": "schedule", "label": "3. Course Schedule" },
-    { "id": "assessments", "label": "4. Assessments" }
+    {
+      "id": "info",
+      "label": "1. Course Info"
+    },
+    {
+      "id": "policies",
+      "label": "2. SEU Policies"
+    },
+    {
+      "id": "schedule",
+      "label": "3. Course Schedule"
+    },
+    {
+      "id": "assessments",
+      "label": "4. Assessments"
+    }
   ],
   "blocks": [
     {
